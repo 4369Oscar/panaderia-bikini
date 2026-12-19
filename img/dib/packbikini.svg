@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600"><rect width="400" height="300" fill="#fbf6ef"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 262 C 60 248, 120 276, 200 262 S 340 248, 410 262" stroke="#d8494f" stroke-width="2.5" opacity=".55"/>
+<path d="M-10 276 C 70 264, 130 288, 210 276 S 350 264, 410 276" stroke="#5b6d82" stroke-width="2" opacity=".35"/>
+<circle cx="34" cy="40" r="4" fill="#d8494f" stroke="none" opacity=".5"/><circle cx="370" cy="58" r="3.5" fill="#5b6d82" stroke="none" opacity=".45"/>
+<g transform="translate(-40 10) scale(.85)"><ellipse cx="200" cy="236" rx="130" ry="16" fill="#fff" stroke="#5b6d82" stroke-width="3"/>
+<g stroke="#5b6d82" stroke-width="3.2">
+<path d="M96 196 L 196 226 L 300 186 L 200 160 Z" fill="#e7b877"/>
+<path d="M96 196 L 96 206 L 196 236 L 300 196 L 300 186" fill="#d49a55"/>
+<path d="M92 186 C 120 196, 170 210, 196 218 C 240 204, 280 190, 304 178" stroke="#f3d36b" stroke-width="7"/>
+<path d="M98 180 C 130 188, 170 200, 196 208 C 236 196, 274 184, 298 172" stroke="#e79aa0" stroke-width="7"/>
+<path d="M96 176 L 196 206 L 300 168 L 200 142 Z" fill="#f2cf98"/>
+<path d="M130 176 l70 20 M160 166 l70 20 M196 156 l60 16" stroke="#c98c4e" stroke-width="3" opacity=".7"/>
+</g>
+</g><path d="M150 122 c-9 -10 9 -17 0 -28 c-9 -10 9 -17 0 -28" stroke="#5b6d82" stroke-width="3" opacity=".6"/><path d="M250 118 c-9 -10 9 -17 0 -28 c-9 -10 9 -17 0 -28" stroke="#5b6d82" stroke-width="3" opacity=".6"/>
+<g transform="translate(262 0)" stroke="#5b6d82" stroke-width="3"><path d="M20 150 L 26 214 C 26 220, 66 220, 66 214 L 72 150 Z" fill="#fff"/><path d="M23 172 L 69 172 L 65 212 C 63 216, 29 216, 27 212 Z" fill="#c8323a" stroke="none" opacity=".85"/><path d="M50 116 L 42 200" stroke="#d8494f" stroke-width="5"/></g>
+<g transform="translate(330 200)" stroke="#5b6d82" stroke-width="3"><path d="M-22 -8 L -18 22 C -17 28, 17 28, 18 22 L 22 -8" fill="#fff"/><ellipse cx="0" cy="-8" rx="22" ry="6" fill="#a8714f"/><path d="M21 0 c 14 -2 14 16 -3 17"/></g><g transform="translate(345 62)"><circle r="40" fill="#d8494f" stroke="none"/><text x="0" y="8" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="24" fill="#fff" stroke="none">-10%</text></g>
+</g></svg>
