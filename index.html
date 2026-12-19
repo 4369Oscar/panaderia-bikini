@@ -473,11 +473,11 @@ function adsBox(){const A=(S.ads||[]).filter(a=>a&&a.name);const B=S.biz||{};let
   return h('div',{class:'ads'},h('h3',{},t('Recomendados en Cambutal')),...A.map(card),
     ph?h('a',{class:'adcta',href:'https://wa.me/'+ph+'?text='+encodeURIComponent(t('Hola, me gustaría anunciar mi negocio en la app de la Panadería Bikini.')),target:'_blank',rel:'noopener'},'📣 '+t('¿Tienes un negocio? Anúnciate aquí')):null)}
 const VIDEO_URL='https://4369oscar.github.io/panaderia-bikini/video/';
-function howBtn(){const lbl='🎬 '+t('Cómo funciona');if(art)return h('a',{class:'sec vbtn',href:VIDEO_URL+(lang==='es'?'':'en/'),target:'_blank',rel:'noopener'},lbl);return h('button',{class:'sec',onclick:howVideo},lbl)}
+function howBtn(){const lbl='🎬 '+t('Cómo funciona');if(art)return h('a',{class:'sec vbtn',href:VIDEO_URL+(lang==='es'?'':lang+'/'),target:'_blank',rel:'noopener'},lbl);return h('button',{class:'sec',onclick:howVideo},lbl)}
 function howVideo(){
-  const es=lang==='es';const dir='video/'+(es?'':'en/');
+  const es=lang==='es';const dir='video/'+(es?'':lang+'/');
   let ov;const close=()=>ov.remove();
-  const v=h('video',{src:dir+(es?'como-comprar-bikini.mp4':'how-to-shop-bikini.mp4'),poster:dir+'poster.jpg',controls:true,autoplay:true,playsinline:true,muted:true,style:'width:100%;max-height:70vh;border-radius:12px;background:#000;display:block'});
+  const v=h('video',{src:dir+({es:'como-comprar-bikini.mp4',fr:'comment-acheter-bikini.mp4'}[lang]||'how-to-shop-bikini.mp4'),poster:dir+'poster.jpg',controls:true,autoplay:true,playsinline:true,muted:true,style:'width:100%;max-height:70vh;border-radius:12px;background:#000;display:block'});
   ov=h('div',{class:'ov',onclick:e=>{if(e.target===ov)close()}},h('div',{class:'sheet'},h('div',{class:'sb'},h('h3',{},'🎬 '+t('Cómo funciona')),v,h('button',{class:'sec',onclick:close},t('Cerrar')))));
   document.body.append(ov);v.muted=true;v.play().catch(()=>{});
 }
