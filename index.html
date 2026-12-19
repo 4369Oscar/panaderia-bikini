@@ -209,7 +209,7 @@ function pay(){
   }
   app.append(o,ip,h('p',{class:'mut'},t('Cuando hayas pagado, pulsa el botón. El pago se confirma de forma manual en la panadería.')),
     h('p',{class:'mut',style:'font-size:12px'},t('Al pagar aceptas nuestras'),' ',h('a',{href:'#',onclick:e=>{e.preventDefault();legalTab='cv';view='legal';render()}},t('condiciones de venta')),'.'),
-    h('div',{class:'fl'},h('button',{class:'sec',onclick:()=>{view='shop';render()}},t('Volver')),h('button',{onclick:()=>{if(wantInv&&(!inv.name.trim()||!inv.ruc.trim())){invErr=true;render();return}makeSale();record();view='done';render()}},t('Ya pagué'))));
+    h('div',{class:'fl'},h('button',{class:'sec',onclick:()=>{view='shop';render()}},t('Volver')),h('button',{onclick:()=>{if(wantInv&&(!inv.name.trim()||!inv.ruc.trim())){invErr=true;render();return}makeSale();record();notifySale(lastSale);view='done';render()}},t('Ya pagué'))));
 }
 const STORE_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const MN={yappy:'Yappy',bank:'Transferencia',card:'Tarjeta'};
@@ -218,6 +218,14 @@ function waUrl(L){if(!L)return '';const B=S.biz||{};let ph=((S.pay&&S.pay.yappy)
   if(L.cust)t.push('','Solicito factura:',L.cust.name,'RUC '+L.cust.ruc+(L.cust.dv?' DV '+L.cust.dv:''),...(L.cust.email?[L.cust.email]:[]),...(L.cust.addr?[L.cust.addr]:[]));
   return 'https://wa.me/'+ph+'?text='+encodeURIComponent(t.join('\n'))}
 function makeSale(){lastSale={no:'BK-'+Date.now().toString(36).toUpperCase().slice(-6),t:Date.now(),method,total:total(),tip:tip,items:items().map(i=>({c:i.p.code||'',n:i.p.name,q:i.q,p:i.p.price})),cust:wantInv?{name:inv.name.trim(),ruc:inv.ruc.trim(),dv:inv.dv.trim(),email:inv.email.trim(),addr:inv.addr.trim()}:null}}
+const NOTIFY_EMAIL='panaderiabikini@gmail.com';
+function notifySale(L){try{const to=(S.notify&&S.notify.email)||NOTIFY_EMAIL;if(!L||!to)return;const dt=fmtDT(L.t);
+  const d={_subject:'🥖 Nueva compra '+L.no+' · '+money(L.total+(L.tip||0)),_template:'table',_captcha:'false',
+    'Referencia':L.no,'Fecha':dt.date+' '+dt.time+' (Panamá)','Productos':L.items.map(i=>i.q+' x '+i.n+' = '+money(i.p*i.q)).join(' | '),
+    'Total productos':money(L.total),'Propina':money(L.tip||0),'Total pagado':money(L.total+(L.tip||0)),'Forma de pago':MN[L.method]+' (pendiente de confirmar)','Idioma':lang};
+  if(L.cust){d['Factura a nombre de']=L.cust.name;d['RUC']=L.cust.ruc+(L.cust.dv?' DV '+L.cust.dv:'');if(L.cust.email)d['Email cliente']=L.cust.email;if(L.cust.addr)d['Dirección cliente']=L.cust.addr}
+  fetch('https://formsubmit.co/ajax/'+to,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).catch(()=>{});
+}catch(e){}}
 function taxOf(t){const pc=Number((S.biz&&S.biz.itbms)||0);const rate=Math.round(pc*100)/100;const base=pc>0?t/(1+pc/100):t;return{rate,base,tax:t-base}}
 function fmtDT(t){const p={};new Intl.DateTimeFormat('es-PA',{timeZone:'America/Panama',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).forEach(x=>{p[x.type]=x.value});return{date:p.day+'/'+p.month+'/'+p.year,time:p.hour+':'+p.minute+':'+p.second}}
 function ticketData(){return lastSale||{no:'',t:Date.now(),method,total:total(),tip:tip,items:items().map(i=>({c:i.p.code||'',n:i.p.name,q:i.q,p:i.p.price})),cust:null}}
