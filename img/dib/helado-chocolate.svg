@@ -6,9 +6,9 @@
 <g stroke="#5b6d82" stroke-width="3.2">
 <path d="M168 150 L 200 244 L 232 150 Z" fill="#e7b877"/>
 <path d="M176 168 L 224 168 M182 186 L 218 186 M188 204 L 212 204 M184 160 L 208 230 M216 160 L 192 230" stroke-width="2" opacity=".7"/>
-<circle cx="200" cy="132" r="36" fill="#f6dfe6"/>
-<circle cx="182" cy="100" r="30" fill="#fff3c9"/><circle cx="220" cy="100" r="30" fill="#c9a07c"/>
-<path d="M170 150 c 10 8 20 8 30 0 c 10 8 20 8 30 0" fill="#f6dfe6"/>
+<circle cx="200" cy="132" r="36" fill="#5a3a28"/>
+<circle cx="182" cy="100" r="30" fill="#4a2f22"/><circle cx="220" cy="100" r="30" fill="#6b4532"/>
+<path d="M170 150 c 10 8 20 8 30 0 c 10 8 20 8 30 0" fill="#5a3a28"/>
 <circle cx="200" cy="66" r="9" fill="#d8494f"/><path d="M200 57 c 4 -12 12 -16 18 -14" />
 </g>
 <g stroke="#5b6d82" stroke-width="2"><circle cx="290" cy="120" r="5"/><circle cx="110" cy="150" r="4"/><path d="M300 190 l10 0 M305 185 l0 10 M100 100 l8 0 M104 96 l0 8"/></g>

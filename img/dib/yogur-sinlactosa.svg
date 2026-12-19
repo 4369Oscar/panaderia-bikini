@@ -5,9 +5,9 @@
 <circle cx="34" cy="40" r="4" fill="#d8494f" stroke="none" opacity=".5"/><circle cx="370" cy="58" r="3.5" fill="#5b6d82" stroke="none" opacity=".45"/>
 <g stroke="#5b6d82" stroke-width="3.2">
 <path d="M152 110 L 162 226 C 164 236, 236 236, 238 226 L 248 110 Z" fill="#fff"/>
-<path d="M156 150 L 244 150 L 238 214 C 210 222, 190 222, 162 214 Z" fill="#f6dfe6" stroke-width="2.2"/>
+<path d="M156 150 L 244 150 L 238 214 C 210 222, 190 222, 162 214 Z" fill="#e3eef8" stroke-width="2.2"/>
 <rect x="146" y="98" width="108" height="16" rx="5" fill="#e9e6e1"/>
-<path d="M200 165 c-14 -14 -30 4 0 24 c30 -20 14 -38 0 -24z" fill="#d8494f" stroke-width="2.2"/>
+<rect x="168" y="168" width="64" height="30" rx="8" fill="#3f78b5" stroke-width="2"/><text x="200" y="189" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff" stroke="none">0% LACT</text>
 </g>
 <g transform="translate(290 210)" stroke="#5b6d82" stroke-width="2.6"><circle cx="0" cy="0" r="13" fill="#d8494f"/><circle cx="20" cy="6" r="11" fill="#d8494f"/><path d="M0 -13 c2 -8 8 -10 12 -8 M20 -5 c2 -6 6 -8 10 -6" stroke="#6aa35a"/></g>
 <g transform="translate(108 214)" stroke="#5b6d82" stroke-width="2.6"><path d="M-14 6 c 6 -22 26 -22 30 0 c -8 6 -22 6 -30 0z" fill="#f6dd6a"/><path d="M-30 18 c 30 -12 60 -12 76 0" stroke="#d8494f" stroke-width="3"/></g>
