@@ -5,10 +5,11 @@
 <circle cx="34" cy="40" r="4" fill="#d8494f" stroke="none" opacity=".5"/><circle cx="370" cy="58" r="3.5" fill="#5b6d82" stroke="none" opacity=".45"/>
 <g stroke="#5b6d82" stroke-width="3.2">
 <path d="M152 110 L 162 226 C 164 236, 236 236, 238 226 L 248 110 Z" fill="#fff"/>
-<path d="M156 150 L 244 150 L 238 214 C 210 222, 190 222, 162 214 Z" fill="#e3eef8" stroke-width="2.2"/>
+<path d="M156 150 L 244 150 L 238 214 C 210 222, 190 222, 162 214 Z" fill="#f6dfe6" stroke-width="2.2"/>
 <rect x="146" y="98" width="108" height="16" rx="5" fill="#e9e6e1"/>
-<rect x="168" y="168" width="64" height="30" rx="8" fill="#3f78b5" stroke-width="2"/><text x="200" y="189" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff" stroke="none">0% LACT</text>
+<path d="M200 162 c-16 0 -20 14 -14 24 c5 8 10 12 14 14 c4 -2 9 -6 14 -14 c6 -10 2 -24 -14 -24z" fill="#d8494f" stroke-width="2.2"/><path d="M192 160 l8 -8 l8 8" stroke="#6aa35a" stroke-width="2.4"/><g fill="#fff" stroke="none"><circle cx="195" cy="175" r="1.6"/><circle cx="205" cy="172" r="1.6"/><circle cx="200" cy="186" r="1.6"/></g>
 </g>
 <g transform="translate(290 210)" stroke="#5b6d82" stroke-width="2.6"><circle cx="0" cy="0" r="13" fill="#d8494f"/><circle cx="20" cy="6" r="11" fill="#d8494f"/><path d="M0 -13 c2 -8 8 -10 12 -8 M20 -5 c2 -6 6 -8 10 -6" stroke="#6aa35a"/></g>
 <g transform="translate(108 214)" stroke="#5b6d82" stroke-width="2.6"><path d="M-14 6 c 6 -22 26 -22 30 0 c -8 6 -22 6 -30 0z" fill="#f6dd6a"/><path d="M-30 18 c 30 -12 60 -12 76 0" stroke="#d8494f" stroke-width="3"/></g>
+<g transform="translate(300 80)"><rect x="-46" y="-20" width="92" height="40" rx="12" fill="#3f78b5" stroke="none"/><text x="0" y="-2" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff" stroke="none">SIN</text><text x="0" y="13" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff" stroke="none">LACTOSA</text></g>
 </g></svg>
