@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bikini Admin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3d4b5c">
+<link rel="icon" href="icons/admin-192.png">
+<link rel="apple-touch-icon" href="icons/admin-180.png">
+<meta name="apple-mobile-web-app-title" content="Bikini Admin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#3d4b5c;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.c{max-width:360px;padding:24px}img{width:120px;border-radius:28px;box-shadow:0 6px 20px #0004}
+a.b,button{display:block;width:100%;margin:12px 0;padding:14px;border-radius:14px;border:0;font-size:17px;font-weight:700;text-decoration:none;box-sizing:border-box}
+a.b{background:#d8494f;color:#fff}button{background:#fff;color:#3d4b5c}
+.s{display:none;background:#fff;color:#333;text-align:left;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
+p{opacity:.85;font-size:14px}
+</style></head><body><div class="c">
+<img src="icons/admin-512.png" alt="Bikini Admin">
+<h1 style="font-weight:600">Bikini Admin</h1>
+<p>Panel del propietario: ventas, productos, opiniones y etiquetas QR.</p>
+<a class="b" id="go" href="https://claude.ai/artifact/VQUHceWPRWmRWqYqhZY5Yd">Abrir el panel</a>
+<button id="inst">📲 Poner icono en el móvil</button>
+<div class="s" id="steps"></div>
+<p>Para administrar tienes que haber iniciado sesión en Claude con la cuenta del propietario.</p>
+</div>
+<script>
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)location.replace(document.getElementById('go').href);
+let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),st=document.getElementById('steps');
+document.getElementById('inst').onclick=async()=>{
+ if(ev){ev.prompt();await ev.userChoice;ev=null;return}
+ st.style.display='block';
+ st.innerHTML=ios?'<b>iPhone (Safari)</b><br>1. Pulsa el botón Compartir ⬆️ abajo.<br>2. Elige «Añadir a pantalla de inicio».<br>3. Pulsa «Añadir».'
+ :'<b>Android (Chrome)</b><br>1. Pulsa el menú ⋮ arriba a la derecha.<br>2. Elige «Instalar aplicación» o «Añadir a pantalla de inicio».<br>3. Confirma con «Instalar».';
+};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+</script></body></html>
