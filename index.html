@@ -73,6 +73,10 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 .tipbox{border-color:#f0d9b5;background:#fffaf2}.tipc{flex-wrap:wrap}
 .legal h3{margin:14px 0 4px;font-size:15px;color:#d8494f}.legal h3:first-child{margin-top:0}.legal p{margin:4px 0}
 .hero h1.logo{font-family:'Comfortaa','Quicksand',system-ui,sans-serif;font-weight:300;font-size:56px;line-height:1;letter-spacing:3px;color:#4f5f72;text-shadow:none}
+.hero h1.logo{perspective:400px;cursor:pointer}.hero h1.logo span{display:inline-block}
+.hero h1.logo.spin span{animation:lgspin 1.8s cubic-bezier(.45,0,.25,1) both;animation-delay:calc(var(--i) * .13s - var(--off,0s))}
+@keyframes lgspin{0%{transform:rotateY(0);color:#4f5f72}18%{color:#1f4fa3}42%{color:#d8494f}66%{color:#fff;text-shadow:0 0 1px #1f4fa3,0 0 1px #1f4fa3,0 0 2px #1f4fa3}85%{color:#1f4fa3;text-shadow:none}100%{transform:rotateY(360deg);color:#4f5f72}}
+@media (prefers-reduced-motion:reduce){.hero h1.logo.spin span{animation:none}}
 .hero .tag{font-family:'Quicksand',system-ui,sans-serif;font-weight:500;letter-spacing:4px;text-transform:uppercase;font-size:12.5px;color:#4f5f72;margin-top:8px}
 .hero .tag b{color:#d8494f;font-weight:500}
 .hero .mut{color:#6b7684}
@@ -162,7 +166,11 @@ function sheet(p){
     h('button',{class:'sec',onclick:close},t('Cerrar')))))
 }
 function igBtn(){if(!S.ig||!/^https:\/\//.test(S.ig))return null;return h('a',{class:'igb',href:S.ig,target:'_blank',rel:'noopener',title:'Instagram @'+(S.ig.split('/').filter(Boolean).pop()||''),innerHTML:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg>'})}
-function head(sub){return wrapHero(h('header',{},h('div',{},h('div',{class:'lrow'},h('h1',{class:'logo'},String(S.name).toLowerCase()),igBtn()),h('p',{class:'tag'},t('Panadería artesanal'),h('br'),h('b',{},'Cambutal Panamá')),h('p',{class:'mut',style:'margin-top:8px'},sub),langBar()),
+let logoT0=null;
+function logoEl(){const go=el=>{el.style.setProperty('--off',((performance.now()-logoT0)/1000)+'s');el.classList.add('spin')};
+const el=h('h1',{class:'logo',title:String(S.name),onclick:()=>{logoT0=performance.now();document.querySelectorAll('.hero h1.logo').forEach(x=>{x.classList.remove('spin');void x.offsetWidth;go(x)})}},...[...String(S.name).toLowerCase()].map((c,i)=>h('span',{style:'--i:'+i},c)));
+if(logoT0===null)logoT0=performance.now();if(performance.now()-logoT0<3500)go(el);return el}
+function head(sub){return wrapHero(h('header',{},h('div',{},h('div',{class:'lrow'},logoEl(),igBtn()),h('p',{class:'tag'},t('Panadería artesanal'),h('br'),h('b',{},'Cambutal Panamá')),h('p',{class:'mut',style:'margin-top:8px'},sub),langBar()),
   canEdit&&art&&view==='shop'?h('button',{class:'sec',onclick:()=>{draft=JSON.parse(JSON.stringify(S));view='admin';render()}},'Administrar'):null))}
 function shop(){
   app.append(head(t('Cambutal · Autoservicio: elige, paga y llévate tu pan')));
@@ -613,7 +621,7 @@ function legalTexts(){const B=S.biz||{},C=S.contact||{};
  return lang==='es'?es:en}
 function legal(){
   const L=legalTexts();
-  app.append(wrapHero(h('header',{},h('div',{},h('div',{class:'lrow'},h('h1',{class:'logo'},String(S.name).toLowerCase()),igBtn()),h('p',{class:'tag'},t('Condiciones y privacidad'))))));
+  app.append(wrapHero(h('header',{},h('div',{},h('div',{class:'lrow'},logoEl(),igBtn()),h('p',{class:'tag'},t('Condiciones y privacidad'))))));
   app.append(h('div',{class:'fbtabs'},...[['cv','🧾 '+t('Condiciones de venta')],['pr','🔒 '+t('Privacidad')]].map(([k,l])=>h('button',{class:k===legalTab?'on':'',onclick:()=>{legalTab=k;render();window.scrollTo(0,0)}},l))));
   app.append(h('div',{class:'panel story legal'},...L[legalTab].map(([ti,tx])=>h('div',{},h('h3',{},ti),...tx.split('\n').map(x=>h('p',{},x))))));
   if(lang!=='es')app.append(h('p',{class:'mut',style:'font-size:12px'},t('La versión en español es la oficial.')));
@@ -622,7 +630,7 @@ function legal(){
 }
 function story(){
   const st=S.story||{};const txt=String(st[lang]||st.es||'');
-  app.append(wrapHero(h('header',{},h('div',{},h('div',{class:'lrow'},h('h1',{class:'logo'},String(S.name).toLowerCase()),igBtn()),h('p',{class:'tag'},t('Nuestra historia'))))));
+  app.append(wrapHero(h('header',{},h('div',{},h('div',{class:'lrow'},logoEl(),igBtn()),h('p',{class:'tag'},t('Nuestra historia'))))));
   app.append(h('div',{class:'panel story'},...txt.split(/\n\s*\n/).filter(x=>x.trim()).map(par=>h('p',{},par.trim()))));
   const nw=(S.news||[]).filter(x=>x&&String(x).trim());
   if(nw.length)app.append(h('h2',{},t('Novedades')),h('div',{class:'panel'},...nw.map(x=>h('p',{},'• '+String(x).trim()))));
