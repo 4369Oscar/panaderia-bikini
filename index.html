@@ -128,7 +128,7 @@ const money=n=>S.cur+Number(n).toFixed(2);
 const items=()=>S.products.filter(p=>cart[p.id]>0).map(p=>({p,q:cart[p.id]}));
 const total=()=>items().reduce((a,i)=>a+i.p.price*i.q,0);
 const count=()=>items().reduce((a,i)=>a+i.q,0);
-const IMG={"p8": "img/dib/cafe.svg", "p15": "img/dib/choco.svg", "p5": "img/dib/agua.svg", "p16": "img/b5d44bc13464dc9f2bfa9b410f1c57f5.jpg", "p20": "img/f1893d1fa85b0e3f3e0df0a46e745e86.jpg", "p19": "img/90a13722c3a0c6e89bd6a9316025f10c.jpg", "p21": "img/01ee7f4527fd4b38d2dc6d697263b665.jpg", "p6": "img/dib/refresco.svg", "p7": "img/dib/jugo.svg", "p23": "img/63ff17eb95d5f60d2c5ee9562d26cb69.jpg", "p14": "img/dib/conleche.svg"};
+const IMG={"p8":"img/dib/cafe.svg","p15":"img/dib/choco.svg","p5":"img/dib/agua.svg","p16":"img/dib/aguacristalina.svg","p20":"img/dib/sprite.svg","p19":"img/dib/colazero.svg","p21":"img/dib/fanta.svg","p6":"img/dib/refresco.svg","p7":"img/dib/jugo.svg","p23":"img/dib/jugoestrella.svg","p14":"img/dib/conleche.svg","p17":"img/dib/malta.svg","p18":"img/dib/cola.svg"};
 const media=p=>h('div',{class:'media'},(IMG[p.id]||p.img)?h('img',{src:IMG[p.id]||p.img,alt:p.name,loading:'lazy'}):p.emoji||'🥖');
 function render(){
   {const c=count();if(lastCount>=0&&c>lastCount&&view==='shop')toast('✓ '+t('Añadido al carrito')+' · '+money(total()));lastCount=c;saveCart()}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600"><rect width="400" height="300" fill="#fbf6ef"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 262 C 60 248, 120 276, 200 262 S 340 248, 410 262" stroke="#d8494f" stroke-width="2.5" opacity=".55"/>
+<path d="M-10 276 C 70 264, 130 288, 210 276 S 350 264, 410 276" stroke="#5b6d82" stroke-width="2" opacity=".35"/>
+<circle cx="34" cy="40" r="4" fill="#d8494f" stroke="none" opacity=".5"/><circle cx="370" cy="58" r="3.5" fill="#5b6d82" stroke="none" opacity=".45"/>
+<g transform="translate(0 0)">
+<path d="M158 70 L 242 70 L 246 82 L 246 222 L 242 234 L 158 234 L 154 222 L 154 82 Z" fill="#3b2a22" stroke="#5b6d82" stroke-width="3.2"/>
+<path d="M154 128 C 180 120, 220 136, 246 128 L 246 176 C 220 184, 180 168, 154 176 Z" fill="#f2c94c" stroke="#5b6d82" stroke-width="2.2"/>
+<ellipse cx="200" cy="70" rx="42" ry="8" fill="#e9e6e1" stroke="#5b6d82" stroke-width="2.8"/>
+<path d="M190 68 h20" stroke="#5b6d82" stroke-width="3"/>
+<path d="M166 92 L 166 116 M166 190 L 166 214" stroke="#fff" stroke-width="4" opacity=".55"/>
+<text x="200" y="158" text-anchor="middle" font-family="Comfortaa,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#3b2a22" stroke="none">MALTA</text></g><g transform="translate(300 236)" stroke="#d8494f" stroke-width="2.4" opacity=".85"><path d="M0 0 C 2 -30, 4 -55, 10 -80"/><path d="M3 -20 c-12 -4 -14 -14 -10 -20 c8 2 12 10 10 20z M4 -38 c-12 -4 -14 -14 -10 -20 c8 2 12 10 10 20z M7 -56 c-12 -4 -14 -14 -10 -20 c8 2 12 10 10 20z M3 -22 c10 -8 20 -6 20 0 c-6 6 -14 6 -20 0z M5 -40 c10 -8 20 -6 20 0 c-6 6 -14 6 -20 0z M8 -58 c10 -8 20 -6 20 0 c-6 6 -14 6 -20 0z"/></g><g transform="translate(96 236) scale(-1 1)" stroke="#5b6d82" stroke-width="2.2" opacity=".6"><path d="M0 0 C 2 -26, 4 -46, 8 -66"/><path d="M3 -18 c-10 -4 -12 -12 -8 -17 c7 2 10 8 8 17z M5 -34 c-10 -4 -12 -12 -8 -17 c7 2 10 8 8 17z M3 -20 c9 -7 17 -5 17 0 c-5 5 -12 5 -17 0z M5 -36 c9 -7 17 -5 17 0 c-5 5 -12 5 -17 0z"/></g></g></svg>

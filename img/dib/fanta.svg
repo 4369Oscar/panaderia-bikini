@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600"><rect width="400" height="300" fill="#fbf6ef"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 262 C 60 248, 120 276, 200 262 S 340 248, 410 262" stroke="#d8494f" stroke-width="2.5" opacity=".55"/>
+<path d="M-10 276 C 70 264, 130 288, 210 276 S 350 264, 410 276" stroke="#5b6d82" stroke-width="2" opacity=".35"/>
+<circle cx="34" cy="40" r="4" fill="#d8494f" stroke="none" opacity=".5"/><circle cx="370" cy="58" r="3.5" fill="#5b6d82" stroke="none" opacity=".45"/>
+<g transform="translate(0 0)">
+<path d="M158 70 L 242 70 L 246 82 L 246 222 L 242 234 L 158 234 L 154 222 L 154 82 Z" fill="#f08a24" stroke="#5b6d82" stroke-width="3.2"/>
+<path d="M154 128 C 180 120, 220 136, 246 128 L 246 176 C 220 184, 180 168, 154 176 Z" fill="#2f4f9e" stroke="#5b6d82" stroke-width="2.2"/>
+<ellipse cx="200" cy="70" rx="42" ry="8" fill="#e9e6e1" stroke="#5b6d82" stroke-width="2.8"/>
+<path d="M190 68 h20" stroke="#5b6d82" stroke-width="3"/>
+<path d="M166 92 L 166 116 M166 190 L 166 214" stroke="#fff" stroke-width="4" opacity=".55"/>
+<text x="200" y="158" text-anchor="middle" font-family="Comfortaa,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff" stroke="none">NARANJA</text></g><g transform="translate(296 212)"><circle r="28" fill="#f3a046" stroke="#5b6d82" stroke-width="2.6"/><path d="M-2 -28 c2 -10 10 -14 18 -12 c-4 8 -10 12 -18 12z" fill="#9cc97a" stroke="#5b6d82" stroke-width="2.2"/><circle cx="-8" cy="-8" r="3" fill="#fff" stroke="none" opacity=".6"/></g><g transform="translate(106 222)"><circle r="20" fill="#f7c27a" stroke="#d8494f" stroke-width="2.4"/><circle r="13" stroke="#d8494f" stroke-width="1.6"/><path d="M0 -13 V13 M-13 0 H13 M-9 -9 L9 9 M9 -9 L-9 9" stroke="#d8494f" stroke-width="1.4"/></g></g></svg>
