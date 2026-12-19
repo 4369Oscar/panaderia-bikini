@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600"><rect width="400" height="300" fill="#fbf6ef"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 262 C 60 248, 120 276, 200 262 S 340 248, 410 262" stroke="#d8494f" stroke-width="2.5" opacity=".55"/>
+<path d="M-10 276 C 70 264, 130 288, 210 276 S 350 264, 410 276" stroke="#5b6d82" stroke-width="2" opacity=".35"/>
+<circle cx="34" cy="40" r="4" fill="#d8494f" stroke="none" opacity=".5"/>
+<g transform="translate(60 0)" stroke="#5b6d82" stroke-width="3.2">
+<path d="M20 120 C 60 100, 120 100, 160 120 L 92 236 Z" fill="#f6d36a"/>
+<path d="M20 120 C 60 100, 120 100, 160 120 L 156 132 C 118 114, 62 114, 24 132 Z" fill="#e9b26a"/>
+<circle cx="70" cy="146" r="11" fill="#d8494f" stroke-width="2.4"/><circle cx="110" cy="150" r="10" fill="#d8494f" stroke-width="2.4"/><circle cx="90" cy="184" r="9" fill="#d8494f" stroke-width="2.4"/>
+<path d="M60 168 l6 -4 M118 176 l5 4 M96 210 l-4 4" stroke="#6aa35a" stroke-width="3"/>
+</g>
+<g transform="translate(250 0)" stroke="#5b6d82" stroke-width="3.2">
+<path d="M10 110 L 22 232 C 22 240, 78 240, 78 232 L 90 110 Z" fill="#fff"/>
+<path d="M14 140 L 86 140 L 77 230 C 75 236, 25 236, 23 230 Z" fill="#c8323a" stroke="none" opacity=".85"/>
+<path d="M10 110 L 22 232 C 22 240, 78 240, 78 232 L 90 110 Z"/>
+<g stroke-width="1.8" stroke="#fff"><circle cx="36" cy="180" r="3"/><circle cx="58" cy="200" r="2.5"/><circle cx="50" cy="164" r="2"/></g>
+<path d="M60 70 L 48 210" stroke="#d8494f" stroke-width="7"/><path d="M60 70 L 78 60" stroke="#d8494f" stroke-width="7"/>
+<path d="M60 70 L 48 210" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>
+</g>
+<g transform="translate(345 62)"><circle r="38" fill="#d8494f" stroke="none"/><text x="0" y="8" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="24" fill="#fff" stroke="none">-10%</text></g>
+</g></svg>
