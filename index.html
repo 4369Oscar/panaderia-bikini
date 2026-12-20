@@ -229,7 +229,7 @@ function boxBox(){const B=boxCfg();if(!(B.pct>0)||!S.products.some(p=>p.avail&&B
     h('p',{class:'mut',style:'margin:4px 0 8px'},t('Elige')+' '+B.n+' '+t('piezas o más de bollería y te descontamos un')+' '+B.pct+'% '+t('en la bollería.')),
     ok?h('p',{class:'boxok'},'✓ '+t('¡Caja surtida aplicada!')+' '+t('Te ahorras')+' '+money(boxAmt())):h('div',{class:'boxprog'},h('div',{class:'boxbar'},h('span',{style:'width:'+Math.round(100*Math.min(n,B.n)/B.n)+'%'})),h('small',{class:'mut'},t('Llevas')+' '+Math.min(n,B.n)+'/'+B.n)),
     ok?null:h('button',{class:'sec',style:'margin-top:8px',onclick:()=>{const el=document.getElementById('c-Panadería');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}},'🥐 '+t('Elegir bollería')))}
-const SEASON={title:'Especial Navidad',text:'Arma tu caja surtida navideña para compartir en familia o con amigos.',until:'2027-01-06',emoji:'🎄'};
+const SEASON={title:'Especial Navidad',text:'Arma tu caja surtida navideña para compartir en familia o con amigos.',until:'2027-01-06',emoji:'🎄',off:true};
 function seasonBox(){const Z=Object.assign({},SEASON,S.season||{});if(!Z.until||Z.off)return null;const end=new Date(Z.until+'T23:59:59-05:00').getTime(),now=Date.now();if(!(end>now))return null;
   const d=Math.ceil((end-now)/864e5),[y,m,dd]=Z.until.split('-');
   return h('div',{class:'panel seasonbox'},h('b',{},(Z.emoji||'⭐')+' '+t(Z.title)),h('p',{style:'margin:4px 0 4px'},t(Z.text)),h('small',{class:'mut'},t('Hasta el')+' '+dd+'/'+m+' · '+(d<=1?t('Queda 1 día'):t('Quedan')+' '+d+' '+t('días'))))}
