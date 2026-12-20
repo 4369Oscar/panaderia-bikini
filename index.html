@@ -142,6 +142,30 @@ body{background-color:#fff}
 .sheet .media{width:100%}
 .sheet .media img{object-fit:cover;object-position:center}
 .supline>div{min-width:0}
+/* Adaptación a móvil, tablet y portátil */
+.cat{scroll-margin-top:70px}
+.hero header>div:first-child{flex:1;min-width:0}
+@media(max-width:359px){main{padding-left:10px;padding-right:10px}.grid{grid-template-columns:1fr 1fr;gap:8px}.hero h1.logo{font-size:46px}.chips.nav button{font-size:14px}}
+@media(min-width:700px){
+ .chips.nav{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+ .chips.nav button:last-child:nth-child(odd){grid-column:auto}
+ .chips.alfg{grid-template-columns:repeat(4,1fr)}
+ .cat{scroll-margin-top:56px}
+ .bar{padding-left:max(16px,calc((100% - 960px)/2));padding-right:max(16px,calc((100% - 960px)/2))}
+ .bar button{padding-left:28px;padding-right:28px}
+}
+@media(min-width:900px){
+ main{padding-left:24px;padding-right:24px}
+ body[data-v=shop] main{max-width:960px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+ .instcard,.contact,.ads,.sups{max-width:520px}
+}
+@media(min-width:1200px){
+ body[data-v=shop] main{max-width:1160px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+ body[data-v=shop] .bar{padding-left:max(16px,calc((100% - 1160px)/2));padding-right:max(16px,calc((100% - 1160px)/2))}
+}
+@media(orientation:landscape) and (max-height:500px){.chips.nav{position:static}.sheet .media{aspect-ratio:auto;height:45vh}.sheet .media img{height:100%;object-fit:cover}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -302,6 +326,7 @@ function stockView(){
 function render(){
   {const c=count();if(lastCount>=0&&c>lastCount&&view==='shop')toast('✓ '+t('Añadido al carrito')+' · '+money(total()));lastCount=c;saveCart()}
   app.replaceChildren();
+  document.body.dataset.v=view;
   if(view==='shop')shop();else if(view==='pay')pay();else if(view==='done')done();else if(view==='sales')sales();else if(view==='poster')poster();else if(view==='fb')fb();else if(view==='labels')labels();else if(view==='story')story();else if(view==='legal')legal();else if(view==='hist')histView();else if(view==='ops')ops();else if(view==='stock')stockView();else admin();
   if(detail&&view==='shop'){const p=S.products.find(x=>x.id===detail);if(p)app.append(sheet(p))}
   if(view!==lastView){window.scrollTo(0,0);lastView=view}
