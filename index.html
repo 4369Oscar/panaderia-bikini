@@ -8,8 +8,8 @@
 <meta property="og:site_name" content="Panadería Bikini">
 <meta property="og:title" content="Panadería Bikini · Cambutal">
 <meta property="og:description" content="Elige, paga y llévate tu pan artesanal desde el móvil.">
-<meta property="og:url" content="https://4369oscar.github.io/panaderia-bikini/">
-<meta property="og:image" content="https://4369oscar.github.io/panaderia-bikini/icons/compartir.jpg">
+<meta property="og:url" content="https://artisanalbakerycambutal.com/">
+<meta property="og:image" content="https://artisanalbakerycambutal.com/icons/compartir.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Panadería Bikini, abrir la tienda">
 <meta name="twitter:card" content="summary_large_image">
@@ -614,7 +614,7 @@ function wrapHero(hd){return h('div',{class:'hero'},h('div',{class:'in'},hd),h('
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}}
-const APP_URL='https://4369oscar.github.io/panaderia-bikini/';
+const APP_URL='https://artisanalbakerycambutal.com/';
 async function shareApp(){try{if(navigator.share){await navigator.share({title:'Panadería Bikini',text:t('Compra en la Panadería Bikini de Cambutal'),url:APP_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(APP_URL);toast(t('Enlace copiado'),2200)}catch(_){toast(APP_URL,4000)}}
 async function sha256(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -700,7 +700,7 @@ function adsBox(){const A=(S.ads||[]).filter(a=>a&&a.name);const B=S.biz||{};let
     return h('div',{class:'adc'},h('div',{class:'ade'},a.emoji||'🌴'),h('div',{class:'adt'},h('b',{},t(a.name)),a.demo?h('span',{class:'adx'},t('Ejemplo')):null,h('p',{},t(a.line||'')),links.length?h('div',{class:'adls'},...links):null))};
   return h('div',{class:'ads'},h('h3',{},t('Recomendados en Cambutal')),...A.map(card),
     ph?h('a',{class:'adcta',href:'https://wa.me/'+ph+'?text='+encodeURIComponent(t('Hola, me gustaría anunciar mi negocio en la app de la Panadería Bikini.')),target:'_blank',rel:'noopener'},'📣 '+t('¿Tienes un negocio? Anúnciate aquí')):null)}
-const VIDEO_URL='https://4369oscar.github.io/panaderia-bikini/video/';
+const VIDEO_URL='https://artisanalbakerycambutal.com/video/';
 function howBtn(){const lbl='🎬 '+t('Cómo comprar');if(art)return h('a',{class:'sec vbtn',href:VIDEO_URL+(lang==='es'?'':lang+'/'),target:'_blank',rel:'noopener'},lbl);return h('button',{class:'sec',onclick:howVideo},lbl)}
 function howVideo(){
   const es=lang==='es';const dir='video/'+(es?'':lang+'/');
