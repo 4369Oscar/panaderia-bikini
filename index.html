@@ -223,6 +223,7 @@ body{background-color:#fff}
 .kp .keys button{font-size:26px;font-weight:700;padding:12px 0;border-radius:14px;background:#f3f5f8;color:#2e3440;border:0;box-shadow:none}
 .kp .keys .okk{background:#2e7d4f;color:#fff;font-size:18px}
 
+.chips.nav button{display:flex;align-items:center;justify-content:center;gap:7px}.chips.nav .catico{display:inline-flex;flex:none}.chips.nav .catico svg{width:24px;height:24px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -258,6 +259,9 @@ function toast(m,ms){let el=document.getElementById('toast');if(!el){el=document
 function saveCart(){try{localStorage.setItem('bk_cart',JSON.stringify(view==='done'?{}:cart))}catch(e){}}
 try{const c=JSON.parse(localStorage.getItem('bk_cart')||'{}');if(c&&typeof c==='object'&&!Array.isArray(c))cart=c}catch(e){}
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if(v!==false&&v!=null)e[a]=v}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c instanceof Node?c:String(c))});return e};
+/* Iconos de secciones (línea a dos tintas, estilo mural) */
+const CATICO={"Oferta de lanzamiento": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"><path stroke=\"#5b6d82\" d=\"M3.5 12.2V4.6c0-.6.5-1.1 1.1-1.1h7.6l8.3 8.3a1.2 1.2 0 0 1 0 1.7l-6.6 6.6a1.2 1.2 0 0 1-1.7 0z\"/><circle stroke=\"#d8494f\" cx=\"8\" cy=\"8\" r=\"1.4\"/><path stroke=\"#d8494f\" d=\"M10.5 15.5l5-5\"/></svg>", "Panadería": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"><path stroke=\"#5b6d82\" d=\"M3 15.5c0-4.7 4-8.5 9-8.5s9 3.8 9 8.5c0 1-.8 1.5-1.7 1.5H4.7C3.8 17 3 16.5 3 15.5z\"/><path stroke=\"#d8494f\" d=\"M8 10.5l1.5 3M11.5 9.5l1.5 3.5M15 10l1.5 3\"/></svg>", "Café y chocolate": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"><path stroke=\"#5b6d82\" d=\"M4.5 10h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z\"/><path stroke=\"#5b6d82\" d=\"M16.5 11.5h1.3a2.2 2.2 0 0 1 0 4.4h-1.6\"/><path stroke=\"#d8494f\" d=\"M8.5 7c-.8-1 .8-1.8 0-3M12.5 7c-.8-1 .8-1.8 0-3\"/></svg>", "Bebidas": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"><path stroke=\"#5b6d82\" d=\"M6 8h12l-1.4 11.3a1.5 1.5 0 0 1-1.5 1.2H8.9a1.5 1.5 0 0 1-1.5-1.2z\"/><path stroke=\"#d8494f\" d=\"M13 8l2-5h2.5\"/><path stroke=\"#d8494f\" d=\"M6.6 12.5c1.8.8 3.6.8 5.4 0s3.6-.8 5.4 0\"/></svg>", "Yogures y helados": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\"><path stroke=\"#5b6d82\" d=\"M8 11.5l4 9.5 4-9.5\"/><path stroke=\"#5b6d82\" d=\"M7 11.5a5 5 0 0 1 10 0z\"/><path stroke=\"#d8494f\" d=\"M9.5 15h5M10.6 17.6h2.8\"/></svg>"};
+function catIco(cn){if(!CATICO[cn])return null;const e=h('span',{class:'catico'});e.innerHTML=CATICO[cn];return e}
 const money=n=>S.cur+Number(n).toFixed(2);
 const items=()=>S.products.filter(p=>cart[p.id]>0).map(p=>({p,q:cart[p.id]}));
 const total=()=>items().reduce((a,i)=>a+pr(i.p)*i.q,0);
@@ -424,7 +428,7 @@ function shop(){
   app.append(h('button',{class:'alglink',onclick:()=>{algOpen=!algOpen;render()}},'ⓘ '+t('Alergias e intolerancias')+(algOpen?' ▲':' ▼')));if(algOpen)app.append(algBox());
   const cats=[...new Set(S.products.filter(visAll).map(p=>p.cat||'Panadería'))];
   {const sb=seasonBox();if(sb)app.append(sb);const rb=rebuyBox();if(rb)app.append(rb);const lb=lateBanner();if(lb)app.append(lb);const bb=boxBox();if(bb)app.append(bb)}
-  if(cats.length>1)app.append(h('div',{class:'chips nav'},...cats.map(cn=>h('button',{onclick:()=>{const el=document.getElementById('c-'+cn);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}},({'Oferta de lanzamiento':'🎉 ','Panadería':'🥖 ','Café y chocolate':'☕ ','Bebidas':'🥤 ','Yogures y helados':'🍦 '}[cn]||'')+t(cn)))));
+  if(cats.length>1)app.append(h('div',{class:'chips nav'},...cats.map(cn=>h('button',{onclick:()=>{const el=document.getElementById('c-'+cn);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}},catIco(cn),h('span',{},t(cn))))));
   if(!cats.length&&(srch.trim()||alf.length))app.append(h('div',{style:'margin:14px 0'},h('p',{class:'mut'},t('No hay productos con ese filtro.')),srch.trim()?h('div',{},h('p',{class:'mut',style:'margin:6px 0'},t('Prueba con:')),h('div',{class:'chips sugg'},...['Croissant','Café','Pizza','Bikini','Yogur','Chocolate'].map(w=>h('button',{onclick:()=>{srch=t(w);render()}},t(w))))):null));
   cats.forEach(cn=>{
   app.append(h('div',{class:'cat',id:'c-'+cn},t(cn)));
