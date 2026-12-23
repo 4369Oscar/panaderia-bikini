@@ -327,7 +327,7 @@ function rateBox(L){
   const send=h('button',{disabled:true,onclick:()=>{rated[L.no]=st;const H=hist();const e=H.find(x=>x.no===L.no);if(e){e.stars=st;lsSet('bk_hist',H)}sendRating(L,st,cm.value.trim());render()}},t('Enviar valoración'));
   return h('div',{class:'panel',style:'text-align:center'},h('b',{},t('¿Qué tal tu compra?')),stars,cm,send);
 }
-function sendRating(L,st,c){try{queueNotice({_subject:'⭐ Valoración '+st+'/5 · '+L.no,'Referencia':L.no,'Estrellas':'⭐'.repeat(st)+' ('+st+'/5)','Comentario':c||'—','Total compra':money(L.total+(L.tip||0)),'Idioma':lang})}catch(e){}}
+function sendRating(L,st,c){try{queueNotice(ratingNotice(L,st,c))}catch(e){}}
 const count=()=>items().reduce((a,i)=>a+i.q,0);
 const IMG={"p8":"img/dib/cafe.svg","p15":"img/dib/choco.svg","p5":"img/dib/agua.svg","p16":"img/dib/aguacristalina.svg","p20":"img/dib/sprite.svg","p19":"img/dib/colazero.svg","p21":"img/dib/fanta.svg","p6":"img/dib/refresco.svg","p7":"img/dib/jugo.svg","p24":"img/dib/pack.svg","p25":"img/dib/packpizza.svg","p27":"img/dib/packbikini.svg","p28":"img/dib/yogur-natural.svg","p30":"img/dib/yogur-fresa.svg","p31":"img/dib/yogur-natural-sinlactosa.svg","p33":"img/dib/yogur-fresa-sinlactosa.svg","p29":"img/dib/helado-chocolate.svg","p32":"img/dib/helado-crocante.svg","p23":"img/dib/jugoestrella.svg","p14":"img/dib/conleche.svg","p17":"img/dib/malta.svg","p18":"img/dib/cola.svg"};
 const media=p=>h('div',{class:'media'},(IMG[p.id]||p.img)?h('img',{src:IMG[p.id]||p.img,alt:p.name,loading:'lazy'}):p.emoji||'🥖');
@@ -513,19 +513,19 @@ function makeSale(){const fa=freeAmt(),ba=boxAmt(),ra=resAmt();lastSale={res:ra>
 /* Apps Script de la cuenta de la panadería (URL que termina en /exec): manda el email y anota la compra en la hoja */
 const NOTIFY_URL='PENDIENTE_URL_EXEC';
 /* Avisos por email: cada uno se guarda en el móvil y solo se borra cuando el servicio confirma el envío
-   (success === "true"; un HTTP 200 no basta). El _id evita que un reenvío llegue repetido. */
+   (success === "true"; un HTTP 200 no basta). Si contesta «rechazado», reenviarlo no sirve y también se borra. */
 const OUT_KEY='bk_outbox',OUT_MAX=30,OUT_DAYS=30,OUT_WAIT=[1,5,30,120,360];/* minutos entre intentos */
 const outbox=()=>{const o=lsGet(OUT_KEY,[]);return Array.isArray(o)?o:[]};
 function queueNotice(d){
   const now=Date.now(),e={id:now.toString(36)+Math.random().toString(36).slice(2,8),t:now,n:1,next:now+OUT_WAIT[0]*6e4,d};
   lsSet(OUT_KEY,[...outbox(),e].slice(-OUT_MAX));
-  postNotice(d,e.id).then(sent=>{if(sent)dropNotice(e.id)});
+  postNotice(d).then(sent=>{if(sent)dropNotice(e.id)});
 }
 const dropNotice=id=>lsSet(OUT_KEY,outbox().filter(x=>x.id!==id));
-async function postNotice(d,id){
+async function postNotice(d){
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
-  try{const r=await fetch(NOTIFY_URL,{method:'POST',keepalive:true,signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,_id:id})});
-    const j=await r.json();return r.ok&&String(j.success)==='true'}catch(_){return false}finally{clearTimeout(tm)}
+  try{const r=await fetch(NOTIFY_URL,{method:'POST',keepalive:true,signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    const j=await r.json();return r.ok&&(String(j.success)==='true'||j.rechazado===true)}catch(_){return false}finally{clearTimeout(tm)}
 }
 let flushing=false,flushAgain=false;
 async function flushNotices(){
@@ -541,7 +541,7 @@ async function flushNotices(){
       /* El intento se anota antes de enviar, por si se cierra la app a medias */
       const wait=OUT_WAIT[Math.min(e.n,OUT_WAIT.length-1)]*6e4;
       lsSet(OUT_KEY,outbox().map(x=>x.id===id?{...x,n:x.n+1,next:Date.now()+wait}:x));
-      if(await postNotice({...e.d,_subject:e.d._subject+' (reenviado)'},id))dropNotice(id);
+      if(await postNotice({...e.d,reenvio:true}))dropNotice(id);
     }
   };
   try{do{flushAgain=false;if(navigator.locks)await navigator.locks.request('bk_outbox',run);else await run()}while(flushAgain)}catch(_){}finally{flushing=false}
@@ -549,17 +549,19 @@ async function flushNotices(){
 addEventListener('online',()=>{lsSet(OUT_KEY,outbox().map(x=>({...x,next:0})));flushNotices()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushNotices()});
 setInterval(()=>{if(outbox().length)flushNotices()},6e4);
-flushNotices();
 function afterSale(L){try{saveHist(L);let n=stamps();if(L.free>0)n=Math.max(0,n-10);L.items.forEach(i=>{if(i.p>0&&COFFEE.includes(i.id))n+=i.q;if(i.id==='p24')n+=i.q});lsSet('bk_stamps',n);L.stampsNow=n;useFree=false}catch(e){}}
-function notifySale(L){try{if(!L)return;const dt=fmtDT(L.t);
-  const d={_subject:'🥖 Nueva compra '+L.no+' · '+money(L.total+(L.tip||0)),
-    'Referencia':L.no,'Fecha':dt.date+' '+dt.time+' (Panamá)','Productos':L.items.map(i=>i.q+' x '+i.n+' = '+money(i.p*i.q)).join(' | '),
-    'Total productos':money(L.total),'Propina':money(L.tip||0),'Total pagado':money(L.total+(L.tip||0)),'Forma de pago':MN[L.method]+' (pendiente de confirmar)','Idioma':lang};
-  if(L.res)d['Residente']='Sí de Cambutal (descuento '+RES_PCT()+'% aplicado; puedes pedir que lo acredite)';
-  if(L.payer){d['Pagado por']=L.payer.name;d['Email de quien paga']=L.payer.email}
-  if(L.cust){d['Factura a nombre de']=L.cust.name;d['RUC']=L.cust.ruc+(L.cust.dv?' DV '+L.cust.dv:'');if(L.cust.email)d['Email cliente']=L.cust.email;if(L.cust.addr)d['Dirección cliente']=L.cust.addr}
-  queueNotice(d);
-}catch(e){}}
+/* Solo se mandan datos sueltos: el servidor valida el formato, pone nombres y precios del catálogo y recalcula el total */
+const saleNotice=L=>({tipo:'compra',ref:L.no,t:L.t,idioma:lang,metodo:L.method,items:L.items.filter(i=>i.id).map(i=>({id:i.id,q:i.q})),
+  cafeGratis:L.free>0,residente:!!L.res,total:Math.round(L.total*100)/100,propina:Math.round((L.tip||0)*100)/100,
+  pagador:L.payer?{nombre:L.payer.name,email:L.payer.email}:null,
+  factura:L.cust?{nombre:L.cust.name,ruc:L.cust.ruc,dv:L.cust.dv,email:L.cust.email,dir:L.cust.addr}:null});
+const ratingNotice=(L,st,c)=>({tipo:'valoracion',ref:L.no,t:L.t,idioma:lang,estrellas:st,comentario:c||''});
+/* Avisos guardados con el formato anterior: se rehacen a partir de Mis compras */
+function oldNotice(d){const L=hist().find(x=>x.no===d.Referencia);if(!L)return null;
+  return d.Estrellas?ratingNotice(L,L.stars||(d.Estrellas.match(/⭐/g)||[]).length,d.Comentario==='—'?'':d.Comentario):saleNotice(L)}
+function notifySale(L){try{if(L)queueNotice(saleNotice(L))}catch(e){}}
+try{if(outbox().some(x=>!x.d.tipo))lsSet(OUT_KEY,outbox().map(x=>x.d.tipo?x:{...x,d:oldNotice(x.d)}).filter(x=>x.d))}catch(e){}
+flushNotices();
 function taxOf(t){const pc=Number((S.biz&&S.biz.itbms)||0);const rate=Math.round(pc*100)/100;const base=pc>0?t/(1+pc/100):t;return{rate,base,tax:t-base}}
 function fmtDT(t){const p={};new Intl.DateTimeFormat('es-PA',{timeZone:'America/Panama',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).forEach(x=>{p[x.type]=x.value});return{date:p.day+'/'+p.month+'/'+p.year,time:p.hour+':'+p.minute+':'+p.second}}
 function ticketData(){return lastSale||{no:'',t:Date.now(),method,total:total(),tip:tip,items:items().map(i=>({c:i.p.code||'',n:i.p.name,q:i.q,p:pr(i.p)})),cust:null}}
