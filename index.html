@@ -372,7 +372,7 @@ function stockView(){
   const P=S.products,p=P.find(x=>x.id===rs.id);const exp=p&&p.stock!=null?left(p):null;const cnt=rs.counted===''?null:Number(rs.counted);const diff=exp!=null&&cnt!=null?cnt-exp:null;
   if(diff!=null&&diff<0&&rs.lost==='')rs.lost=String(-diff);
   const num=(l,k)=>h('div',{},h('label',{class:'s',style:'display:block'},l),h('input',{type:'number',min:'0',step:'1',inputMode:'numeric',value:rs[k],style:'max-width:140px',onchange:e=>{rs[k]=e.target.value;render()}}));
-  const file=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,onchange:async e=>{const f=e.target.files[0];if(!f)return;rsMsg='Subiendo foto…';render();try{const r=await assets.upload(await shrink(f));rs.photo=r.url;rsMsg='Foto subida ✓'}catch(err){rsMsg='No se pudo subir la foto.'}render()}});
+  const file=h('input',{type:'file',accept:FIMG,capture:'environment',hidden:true,onchange:async e=>{const f=e.target.files[0];if(!f)return;const er=await fileErr(f);if(er){rsMsg=er;render();return}rsMsg='Subiendo foto…';render();try{const r=await assets.upload(await shrink(f));rs.photo=r.url;rsMsg='Foto subida ✓'}catch(err){rsMsg='No se pudo subir la foto.'}render()}});
   const f=h('div',{class:'panel'},
     h('label',{class:'s'},'Producto'),h('select',{style:'font:inherit;padding:9px;border-radius:6px;border:1px solid var(--line);width:100%',onchange:e=>{rs.id=e.target.value;rs.lost='';render()}},h('option',{value:''},'— Elige —'),...P.map(x=>h('option',{value:x.id,selected:x.id===rs.id},(x.code?x.code+' · ':'')+x.name))),
     h('div',{class:'fl',style:'margin-top:8px'},num('Unidades contadas en la estantería','counted'),num('Unidades que repones','added'),num('Unidades perdidas','lost')),
@@ -394,11 +394,14 @@ function stockView(){
   L.slice(0,40).forEach(r=>{const dt=fmtDT(r.t);app.append(h('div',{class:'panel'},h('div',{class:'row'},h('b',{},r.name),h('small',{class:'mut'},dt.date+' '+dt.time.slice(0,5))),h('p',{class:'mut',style:'margin:4px 0'},[r.counted!=null?'Contadas '+r.counted:'',r.added?'Repuestas '+r.added:'',r.expected!=null?'Esperadas '+r.expected:'',r.lost?'Perdidas '+r.lost+' ('+((LOSS.find(x=>x[0]===r.loss)||[,'Otro'])[1])+')':''].filter(Boolean).join(' · ')),r.note?h('p',{style:'margin:0'},r.note):null,r.photo&&/^https:\/\/|^\/_blob\//.test(r.photo)?h('a',{href:r.photo,target:'_blank',rel:'noopener'},'📷 Ver foto'):null))});
   app.append(h('button',{class:'sec',onclick:()=>{view='admin';render()}},'Volver'));
 }
+/* Pantallas de administración: sin ser editor en Claude no se abren, se llegue como se llegue */
+const ADMINV=['admin','sales','ops','stock','labels','poster'];
 function render(){
   {const c=count();if(lastCount>=0&&c>lastCount&&view==='shop')toast('✓ '+t('Añadido al carrito')+' · '+money(total()));lastCount=c;saveCart()}
+  if(ADMINV.includes(view)&&!(canEdit&&art))view='shop';
   app.replaceChildren();
   document.body.dataset.v=view;savedBar();
-  if(view==='shop')shop();else if(view==='pay')pay();else if(view==='done')done();else if(view==='sales')sales();else if(view==='poster')poster();else if(view==='fb')fb();else if(view==='labels')labels();else if(view==='story')story();else if(view==='legal')legal();else if(view==='hist')histView();else if(view==='ops')ops();else if(view==='stock')stockView();else admin();
+  if(view==='shop')shop();else if(view==='pay')pay();else if(view==='done')done();else if(view==='sales')sales();else if(view==='poster')poster();else if(view==='fb')fb();else if(view==='labels')labels();else if(view==='story')story();else if(view==='legal')legal();else if(view==='hist')histView();else if(view==='ops')ops();else if(view==='stock')stockView();else if(view==='admin')admin();else{view='shop';shop()}
   if(detail&&view==='shop'){const p=S.products.find(x=>x.id===detail);if(p)app.append(sheet(p))}
   if(view!==lastView){window.scrollTo(0,0);lastView=view}
 }
@@ -618,14 +621,27 @@ async function pdfTicket(L,btn){
     await dl.save({filename:'Comprobante '+L.no+'.pdf',data:d.output('blob')});
   }catch(e){if(!e||e.code!=='declined'){btn.textContent='No se pudo guardar'}}
 }
+/* Archivos que se suben: solo foto (JPG, PNG, WebP o HEIC, 10 MB) y, en incidencias, vídeo (MP4, MOV o WebM, 50 MB). Se mira el contenido, no solo el nombre */
+const MB=1048576,FIMG='image/jpeg,image/png,image/webp,image/heic,image/heif',FVID='video/mp4,video/quicktime,video/webm';
+async function fileErr(f,vid){
+  const b=new Uint8Array(await f.slice(0,16).arrayBuffer()),a=String.fromCharCode(...b),box=a.slice(4,8)==='ftyp'?a.slice(8,12):'';
+  const heic=/^(hei[cfsxm]|hev[cx]|mif1|msf1)$/.test(box);
+  const img=(b[0]===255&&b[1]===216&&b[2]===255)||a.startsWith('\x89PNG')||(a.startsWith('RIFF')&&a.slice(8,12)==='WEBP')||heic;
+  const mov=!img&&((box&&!/^avi[fs]$/.test(box))||/^(moov|mdat|wide|free)$/.test(a.slice(4,8))||(b[0]===26&&b[1]===69&&b[2]===223&&b[3]===163));
+  if(!img&&!(vid&&mov))return t(vid?'Solo se admiten fotos (JPG, PNG, WebP o HEIC) y vídeos (MP4, MOV o WebM).':'Solo se admiten fotos (JPG, PNG, WebP o HEIC).');
+  if(f.size>(img?10:50)*MB)return t(img?'La foto pesa demasiado: máximo 10 MB.':'El vídeo pesa demasiado: máximo 50 MB.');
+  return ''}
+Object.assign(T.en,{"Solo se admiten fotos (JPG, PNG, WebP o HEIC) y vídeos (MP4, MOV o WebM).":"Only photos (JPG, PNG, WebP or HEIC) and videos (MP4, MOV or WebM) are allowed.","Solo se admiten fotos (JPG, PNG, WebP o HEIC).":"Only photos (JPG, PNG, WebP or HEIC) are allowed.","La foto pesa demasiado: máximo 10 MB.":"The photo is too large: 10 MB maximum.","El vídeo pesa demasiado: máximo 50 MB.":"The video is too large: 50 MB maximum."});
+Object.assign(T.fr,{"Solo se admiten fotos (JPG, PNG, WebP o HEIC) y vídeos (MP4, MOV o WebM).":"Seules les photos (JPG, PNG, WebP ou HEIC) et les vidéos (MP4, MOV ou WebM) sont acceptées.","Solo se admiten fotos (JPG, PNG, WebP o HEIC).":"Seules les photos (JPG, PNG, WebP ou HEIC) sont acceptées.","La foto pesa demasiado: máximo 10 MB.":"La photo est trop lourde : 10 Mo maximum.","El vídeo pesa demasiado: máximo 50 MB.":"La vidéo est trop lourde : 50 Mo maximum."});
+async function addFb(L){let er='';for(const f of L){const x=await fileErr(f,true);if(x)er=x;else if(fbFiles.length<4)fbFiles=[...fbFiles,f]}render();if(er)toast(er,4000)}
 async function shrink(f){const bm=await createImageBitmap(f);const r=Math.min(1,800/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(res=>c.toBlob(res,'image/jpeg',.82))}
 function admin(){
   app.append(h('header',{},h('h1',{},'Administrar')),h('div',{class:'fl'},h('button',{class:'sec',onclick:()=>{view='sales';render()}},'📊 Ventas'),h('button',{class:'sec',onclick:()=>{view='labels';render()}},'🏷️ Etiquetas QR'),h('button',{class:'sec',onclick:()=>{view='ops';render()}},'📝 Opiniones'),h('button',{class:'sec',onclick:()=>{view='poster';render()}},'🖨️ Cartel QR'),h('button',{class:'sec',onclick:()=>{rsList=null;rsMsg='';view='stock';render()}},'📦 Reposición y pérdidas'),h('button',{class:'sec',disabled:!db||!dl,title:(!db||!dl)?'No disponible en este dispositivo':'',onclick:e=>exportCsv(e.target)},'⬇️ Exportar ventas (CSV)')));
   if(msg){app.append(h('p',{class:'mut'},msg));}
   app.append(h('h2',{},'Productos'),h('p',{class:'mut'},'Existencias: déjalo vacío si no quieres límite. Al cambiarlo, el conteo empieza de nuevo desde ese momento.'));
   draft.products.forEach((p,i)=>{
-    const file=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async e=>{
-      const f=e.target.files[0];if(!f)return;msg='Subiendo foto…';render();
+    const file=h('input',{type:'file',accept:FIMG,hidden:true,onchange:async e=>{
+      const f=e.target.files[0];if(!f)return;const er=await fileErr(f);if(er){msg=er;render();return}msg='Subiendo foto…';render();
       try{const r=await assets.upload(await shrink(f));p.img=r.url;msg='Foto subida ✓'}catch(err){msg='No se pudo subir la foto.'}render()}});
     app.append(h('div',{class:'panel'},h('div',{class:'ed'},media(p),h('div',{},
       h('input',{type:'text',value:p.name,placeholder:'Nombre',oninput:e=>{p.name=e.target.value}}),
@@ -762,6 +778,15 @@ const APP_URL='https://artisanalbakerycambutal.com/';
 async function shareApp(){try{if(navigator.share){await navigator.share({title:'Panadería Bikini',text:t('Compra en la Panadería Bikini de Cambutal'),url:APP_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(APP_URL);toast(t('Enlace copiado'),2200)}catch(_){toast(APP_URL,4000)}}
 async function sha256(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+/* Contraseña del registro: solo se guarda su hash PBKDF2 (sal aleatoria por cliente, 600.000 vueltas), nunca el texto */
+const PW_IT=600000,hex=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+async function hashPw(x,salt,it=PW_IT){
+  const s=salt?Uint8Array.from(salt.match(/../g),v=>parseInt(v,16)):crypto.getRandomValues(new Uint8Array(16));
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(x),'PBKDF2',false,['deriveBits']);
+  return {alg:'pbkdf2-sha256',it,salt:hex(s),hash:hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:s,iterations:it},k,256))}}
+/* Registros antiguos (SHA-256 simple): se protege el hash guardado con el nuevo. pre:'sha256' = la entrada es sha256(email:contraseña) */
+async function upgradePw(){try{const a=getAcct();if(!a||typeof a.pass!=='string')return;const old=a.pass,n=await hashPw(old),b=getAcct();if(!b||b.pass!==old)return;b.pass={...n,pre:'sha256'};localStorage.setItem('bk_acct',JSON.stringify(b))}catch(_){}}
+setTimeout(upgradePw,3000);
 function igFollow(){return S.ig&&/^https:\/\//.test(S.ig)?h('a',{class:'igfollow',href:S.ig,target:'_blank',rel:'noopener'},h('span',{class:'igb',innerHTML:'<svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><defs><radialGradient id="igg2" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#igg2)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg>'}),h('span',{},h('b',{},t('Síguenos en Instagram')),h('br'),h('small',{},'@'+(S.ig.split('/').filter(Boolean).pop()||'')+' · '+t('novedades y pan recién hecho')))):null}
 function getAcct(){try{return JSON.parse(localStorage.getItem('bk_acct')||'null')}catch(_){return null}}
 async function installApp(){
@@ -769,7 +794,7 @@ async function installApp(){
   return installSteps();
 }
 function regSheet(fromPay){
-  let ov;const close=()=>ov.remove();
+  let ov,busy=false;const close=()=>ov.remove();
   const rs=h('input',{type:'checkbox'});
   const em=h('input',{type:'email',placeholder:t('Tu email'),autocomplete:'email',inputMode:'email'});
   const pw=h('input',{type:'password',placeholder:t('Contraseña (mín. 6, letras y números)'),autocomplete:'new-password',maxLength:32});
@@ -780,8 +805,9 @@ function regSheet(fromPay){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){er.textContent=t('Escribe un email válido.');return}
     if(!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,32}$/.test(p)){er.textContent=t('La contraseña debe tener al menos 6 caracteres, con letras y números (sin símbolos).');return}
     if(!pv.checked){er.textContent=t('Acepta la política de privacidad para continuar.');return}
-    try{localStorage.setItem('bk_acct',JSON.stringify({email:e,pass:await sha256(e+':'+p),t:Date.now(),res:rs.checked}))}catch(_){}
-    close();toast('✓ '+t('Registro completado')+(rs.checked?' · −'+RES_PCT()+'%':''),2000);if(fromPay)render();else installSteps();
+    if(busy)return;busy=true;er.textContent='';
+    try{localStorage.setItem('bk_acct',JSON.stringify({email:e,pass:await hashPw(p),t:Date.now(),res:rs.checked}))}catch(_){}
+    pw.value='';close();toast('✓ '+t('Registro completado')+(rs.checked?' · −'+RES_PCT()+'%':''),2000);if(fromPay)render();else installSteps();
   };
   ov=h('div',{class:'ov',onclick:ev=>{if(ev.target===ov)close()}},h('div',{class:'sheet'},h('div',{class:'sb'},
     h('div',{style:'display:flex;gap:12px;align-items:center'},h('img',{src:'icons/icon-192.png',width:56,height:56,style:'border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)'}),h('div',{},h('h3',{style:'margin:0'},t('Crea tu cuenta')),h('small',{class:'mut'},t('para instalar la app de Bikini')))),
@@ -864,7 +890,7 @@ function fb(){
   app.append(h('div',{class:'fbtabs'},...[['inc','Incidencias'],['sug','Sugerencias']].map(([k,l])=>h('button',{class:k===fbKind?'on':'',onclick:()=>{fbKind=k;fbMsg='';fbWa='';render()}},t(l)))));
   app.append(h('p',{},t(fbKind==='inc'?'¿Algo no ha ido bien? Cuéntanoslo.':'¿Qué podemos mejorar? Nos encanta leerte.')),h('p',{class:'mut'},t('Solo lo lee la panadería. No se publica.')));
   app.append(h('div',{class:'panel'},h('textarea',{rows:5,value:fbText,placeholder:t('Escribe aquí…'),oninput:e=>{fbText=e.target.value}}),h('div',{style:'margin-top:8px'},h('input',{type:'text',value:fbContact,placeholder:t('Tu teléfono o correo (opcional)'),oninput:e=>{fbContact=e.target.value}})),
-    h('label',{class:'sec fbadd',style:'display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:12px;border:1.5px dashed #c9d1da;border-radius:12px;cursor:pointer;font-weight:600'},'📷 '+t('Añadir fotos o vídeo (opcional)'),h('input',{type:'file',accept:'image/*,video/*',multiple:true,style:'display:none',onchange:e=>{fbFiles=[...fbFiles,...e.target.files].slice(0,4);render()}})),
+    h('label',{class:'sec fbadd',style:'display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:12px;border:1.5px dashed #c9d1da;border-radius:12px;cursor:pointer;font-weight:600'},'📷 '+t('Añadir fotos o vídeo (opcional)'),h('input',{type:'file',accept:FIMG+','+FVID,multiple:true,style:'display:none',onchange:e=>addFb([...e.target.files])})),
     fbFiles.length?h('div',{style:'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'},...fbFiles.map((f,i)=>h('div',{style:'position:relative'},fbThumb(f),h('button',{class:'sec',title:t('Quitar'),style:'position:absolute;top:-6px;right:-6px;width:24px;height:24px;padding:0;border-radius:50%;font-size:13px;line-height:22px',onclick:()=>{fbFiles.splice(i,1);render()}},'✕')))):null,
     fbFiles.length?h('p',{class:'mut',style:'font-size:12px;margin:6px 0 0'},t('Al enviar, elige WhatsApp y el chat de la panadería para mandar las fotos o el vídeo.')):null));
   if(fbMsg==='ok')app.append(h('p',{class:'ok'},t('¡Gracias! Hemos recibido tu mensaje.')));
