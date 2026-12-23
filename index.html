@@ -225,6 +225,9 @@ body{background-color:#fff}
 
 .chips.nav button{display:flex;align-items:center;justify-content:center;gap:7px}.chips.nav .catico{display:inline-flex;flex:none}.chips.nav .catico svg{width:24px;height:24px}
 .ico{display:inline-flex;vertical-align:-4px;margin-right:7px;flex:none}.ico svg{width:20px;height:20px}
+/* Aviso de copia guardada (sin conexión) */
+.netbar{background:#5b6d82;color:#fff;padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;font-size:15px;line-height:1.35;text-align:center}
+.netbar.new{position:sticky;top:0;z-index:40}.netbar b{display:block}.netbar button{margin-top:7px;background:#fff;color:#2e3440;padding:8px 16px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -394,7 +397,7 @@ function stockView(){
 function render(){
   {const c=count();if(lastCount>=0&&c>lastCount&&view==='shop')toast('✓ '+t('Añadido al carrito')+' · '+money(total()));lastCount=c;saveCart()}
   app.replaceChildren();
-  document.body.dataset.v=view;
+  document.body.dataset.v=view;savedBar();
   if(view==='shop')shop();else if(view==='pay')pay();else if(view==='done')done();else if(view==='sales')sales();else if(view==='poster')poster();else if(view==='fb')fb();else if(view==='labels')labels();else if(view==='story')story();else if(view==='legal')legal();else if(view==='hist')histView();else if(view==='ops')ops();else if(view==='stock')stockView();else admin();
   if(detail&&view==='shop'){const p=S.products.find(x=>x.id===detail);if(p)app.append(sheet(p))}
   if(view!==lastView){window.scrollTo(0,0);lastView=view}
@@ -723,6 +726,37 @@ function poster(){
 function wrapHero(hd){return h('div',{class:'hero'},h('div',{class:'in'},hd),h('div',{class:'metal'}))}
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+Object.assign(T.en,{"Sin conexión":"You’re offline","Estás viendo la tienda guardada el":"You’re seeing the shop as saved on","Los precios pueden haber cambiado.":"Prices may have changed.","Hay precios o productos nuevos":"There are new prices or products","Actualizar la tienda":"Update the shop","Tienda actualizada":"Shop updated","El vídeo necesita conexión a internet.":"The video needs an internet connection."});
+Object.assign(T.fr,{"Sin conexión":"Hors connexion","Estás viendo la tienda guardada el":"Vous voyez la boutique enregistrée le","Los precios pueden haber cambiado.":"Les prix peuvent avoir changé.","Hay precios o productos nuevos":"Il y a de nouveaux prix ou produits","Actualizar la tienda":"Mettre à jour la boutique","Tienda actualizada":"Boutique mise à jour","El vídeo necesita conexión a internet.":"La vidéo nécessite une connexion internet."});
+/* Copia guardada: sw.js pone data-saved (fecha) y data-ver (huella) en <html> cuando abre la tienda sin conexión. En cuanto hay red se
+   compara con la publicada; si ha cambiado, se recarga sola (la cesta se conserva) o, a media compra, se ofrece un botón. */
+let savedAt=Number(document.documentElement.dataset.saved)||0,savedNew='',savedBusy=false;
+function savedBar(){
+  let el=document.getElementById('netbar');if(!savedAt){if(el)el.remove();return}
+  if(!el){el=h('div',{id:'netbar',class:'netbar',role:'status'});document.body.prepend(el)}
+  el.classList.toggle('new',!!savedNew);
+  if(savedNew)el.replaceChildren(h('b',{},t('Hay precios o productos nuevos')),h('button',{onclick:savedReload},t('Actualizar la tienda')));
+  else{const d=fmtDT(savedAt);el.replaceChildren(h('b',{},t('Sin conexión')),t('Estás viendo la tienda guardada el')+' '+d.date.slice(0,5)+', '+d.time.slice(0,5)+'. '+t('Los precios pueden haber cambiado.'))}
+}
+function savedReload(){try{sessionStorage.setItem('bk_upd',savedNew)}catch(_){}location.reload()}
+async function savedCheck(){
+  if(!savedAt||savedBusy)return;savedBusy=true;
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+  try{
+    const r=await fetch('./',{cache:'no-cache',signal:ctl.signal}),x=await r.text();
+    if(!r.ok||!x.includes('<script id="state"'))return;
+    const k=await sha256(x);
+    if(k===document.documentElement.dataset.ver){savedAt=0;savedNew=''}
+    else{savedNew=k;
+      let done='';try{done=sessionStorage.getItem('bk_upd')||''}catch(_){}
+      const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+      if(done!==k&&view==='shop'&&!typing&&!document.querySelector('.ov,.sc2,.kp')){savedReload();return}}
+    savedBar();
+  }catch(_){}finally{clearTimeout(tm);savedBusy=false}
+}
+/* scrollRestoration: si no, al recargar el navegador baja lo que mide el aviso y lo deja oculto */
+if(savedAt){try{history.scrollRestoration='manual'}catch(_){}savedBar();savedCheck();addEventListener('online',savedCheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)savedCheck()});setInterval(savedCheck,20000)}
+else try{if(sessionStorage.getItem('bk_upd')){sessionStorage.removeItem('bk_upd');setTimeout(()=>toast('✓ '+t('Tienda actualizada'),2500),600)}}catch(_){}
 function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}}
 const APP_URL='https://artisanalbakerycambutal.com/';
 async function shareApp(){try{if(navigator.share){await navigator.share({title:'Panadería Bikini',text:t('Compra en la Panadería Bikini de Cambutal'),url:APP_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -817,6 +851,7 @@ function howVideo(){
   let ov;const close=()=>ov.remove();
   const v=h('video',{src:dir+({es:'como-comprar-bikini.mp4',fr:'comment-acheter-bikini.mp4'}[lang]||'how-to-shop-bikini.mp4'),poster:dir+'poster.jpg',controls:true,autoplay:true,playsinline:true,muted:true,style:'width:100%;max-height:70vh;border-radius:12px;background:#000;display:block'});
   ov=h('div',{class:'ov',onclick:e=>{if(e.target===ov)close()}},h('div',{class:'sheet'},h('div',{class:'sb'},h('h3',{},'🎬 '+t('Cómo comprar')),v,h('button',{class:'sec',onclick:close},t('Cerrar')))));
+  v.addEventListener('error',()=>v.replaceWith(h('p',{class:'mut'},t('El vídeo necesita conexión a internet.'))));
   document.body.append(ov);v.muted=true;v.play().catch(()=>{});
 }
 function footer(){return h('div',{},h('div',{class:'metal'}),h('div',{class:'foot'},h('button',{class:'instcard',onclick:installApp},h('img',{src:'icons/icon-192.png',alt:'',width:52,height:52}),h('span',{},h('b',{},t('Instalar app')),h('br'),h('small',{},t('Añade Bikini a la pantalla de inicio de tu móvil')))),extrasBox(),contactBox(),supsBox(),adsBox(),h('div',{class:'fl',style:'justify-content:center;margin-bottom:10px'},howBtn(),h('button',{class:'sec',onclick:()=>{view='hist';render()}},ico('receipt'),t('Mis compras')),h('button',{class:'sec',onclick:()=>{view='story';render()}},ico('book'),t('Nuestra historia')),h('button',{class:'sec',onclick:shareApp},ico('share'),t('Compartir app')),h('button',{class:'sec',onclick:()=>{fbKind='inc';fbMsg='';fbWa='';view='fb';render()}},ico('warn'),t('Incidencias')),h('button',{class:'sec',onclick:()=>{fbKind='sug';fbMsg='';fbWa='';view='fb';render()}},ico('bulb'),t('Sugerencias')),h('button',{class:'sec',onclick:()=>{legalTab='cv';view='legal';render()}},ico('doc'),t('Condiciones y privacidad'))),h('p',{class:'mut'},t('Cambutal, Panamá · Pan fresco cada día'))))}
