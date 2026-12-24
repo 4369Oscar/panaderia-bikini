@@ -608,6 +608,18 @@ html{background:#12110f}
 #app .instband+.nosotros:not(.zz){border-top:0!important;margin-top:24px!important}
 #app .nosotros:not(.zz){margin-left:auto!important;margin-right:auto!important}
 </style>
+<style id="historia-bikini">
+#app .bikinicat.bk2:not(.zz){grid-template-columns:1fr 1fr!important;gap:56px;align-items:center}
+#app .bk2 .bkph{display:flex;justify-content:center;align-items:center;height:600px}
+#app .bk2 .bkph img{order:0;height:100%;width:auto;max-width:100%;aspect-ratio:auto!important;object-fit:contain;border-radius:10px;border:0;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#app .bk2 h3:not(.zz){margin:6px 0 18px;font-style:normal;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.1;color:#f2e8d5}
+#app .bk2 h3 i{color:#c9a45c}
+#app .bk2 .bkr{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #3a3229}
+#app .bk2 .bkic{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a3229;display:flex;align-items:center;justify-content:center}
+#app .bk2 .bkr b{display:block;font-weight:500;font-size:19px;color:#f2e8d5}
+#app .bk2 .bkr p{margin:3px 0 0;font-size:16px;line-height:1.6}
+@media(max-width:799px){#app .bikinicat.bk2:not(.zz){grid-template-columns:1fr!important;gap:26px}#app .bk2 .bkph{height:auto;aspect-ratio:1199/1312;width:100%;max-width:460px;margin:0 auto}}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -1231,9 +1243,18 @@ function nosotrosBox(){const st=S.story||{};const txt=String(st[lang]||st.es||''
   return h('div',{class:'nosotros',id:'c-Nosotros'},h('img',{src:'img/n-nosotros.jpg',alt:'Andrés Hidalgo, '+t('gerente de Panadería Bikini')}),
     h('div',{class:'ntx'},h('h3',{},t('Nosotros')),h('p',{class:'nlead'},t('Una panadería de pueblo,'),' ',h('i',{},t('entre el mar y la montaña.'))),...ps.slice(1,3).map(p=>h('p',{},p)),
       h('p',{class:'nfirma'},h('i',{},'Andrés Hidalgo'),' · ',t('gerente')),h('button',{class:'sec',onclick:()=>{view='story';render();scrollTo(0,0)}},t('Nuestra historia')+' →')))}
-function bikiniBox(){const P=['Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés.','Su nombre viene de la Sala Bikini, una famosa sala de fiestas de Barcelona donde se servía y que lo hizo popular.','Hoy es un clásico catalán: pan de molde, jamón y queso fundido, crujiente por fuera y cremoso por dentro. En Cambutal lo hacemos como en casa.'];
-  return h('div',{class:'nosotros bikinicat'},h('img',{src:'img/n-bikini-catalan.jpg',alt:t('Bikini catalán: sándwich de jamón y queso tostado')}),
-    h('div',{class:'ntx'},h('p',{class:'nkick'},t('Nuestra especialidad')),h('p',{class:'nlead'},t('La historia del'),' ',h('i',{},t('bikini catalán'))),...P.map(x=>h('p',{},t(x)))))}
+function bikiniBox(){/* Historia del bikini catalán: una foto por idioma (img/n-bikini-es|en|fr.jpg). La foto anterior sigue en img/n-bikini-catalan.jpg */
+  const X={en:{'Nuestra especialidad':'Our specialty','La historia del':'The story of the','bikini catalán':'Catalan bikini','Origen':'Origin','El nombre':'The name','Un clásico catalán':'A Catalan classic','Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés.':'Born in Barcelona in the 1950s, inspired by the French croque-monsieur.','Viene de la Sala Bikini, una famosa sala de fiestas de Barcelona donde se servía y que lo hizo popular.':'It comes from Sala Bikini, a famous Barcelona dance hall where it was served and became popular.','Pan de molde, jamón y queso fundido: crujiente por fuera y cremoso por dentro.':'Sandwich bread, ham and melted cheese: crispy outside, creamy inside.','En Cambutal lo hacemos como en casa.':'In Cambutal we make it just like at home.','Especialidad de la casa: bikini catalán, sándwich de jamón y queso tostado con café':'House specialty: Catalan bikini, toasted ham and cheese sandwich with coffee'},
+   fr:{'Nuestra especialidad':'Notre spécialité','La historia del':'L’histoire du','bikini catalán':'bikini catalan','Origen':'Origine','El nombre':'Le nom','Un clásico catalán':'Un classique catalan','Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés.':'Né à Barcelone dans les années 50, inspiré du croque-monsieur français.','Viene de la Sala Bikini, una famosa sala de fiestas de Barcelona donde se servía y que lo hizo popular.':'Il vient de la Sala Bikini, une célèbre salle de fêtes de Barcelone où on le servait et qui l’a rendu populaire.','Pan de molde, jamón y queso fundido: crujiente por fuera y cremoso por dentro.':'Pain de mie, jambon et fromage fondu : croustillant dehors, fondant dedans.','En Cambutal lo hacemos como en casa.':'À Cambutal, nous le faisons comme à la maison.','Especialidad de la casa: bikini catalán, sándwich de jamón y queso tostado con café':'Spécialité de la maison : bikini catalan, sandwich jambon-fromage grillé avec café'}};
+  const x=k=>((X[lang]||{})[k])||k;const L=(lang==='en'||lang==='fr')?lang:'es';
+  const I={cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',fork:'<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1.5-3 4-3 7v3h3"/>'};
+  const row=(k,ti,tx)=>{const ic=h('span',{class:'bkic'});ic.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';return h('div',{class:'bkr'},ic,h('div',{},h('b',{},x(ti)),h('p',{},x(tx))))};
+  return h('div',{class:'nosotros bikinicat bk2'},h('div',{class:'bkph'},h('img',{src:'img/n-bikini-'+L+'.jpg',alt:x('Especialidad de la casa: bikini catalán, sándwich de jamón y queso tostado con café'),loading:'lazy'})),
+    h('div',{class:'ntx'},h('p',{class:'nkick'},x('Nuestra especialidad')),h('h3',{},x('La historia del'),h('br'),h('i',{},x('bikini catalán'))),
+      row('cal','Origen','Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés.'),
+      row('star','El nombre','Viene de la Sala Bikini, una famosa sala de fiestas de Barcelona donde se servía y que lo hizo popular.'),
+      row('fork','Un clásico catalán','Pan de molde, jamón y queso fundido: crujiente por fuera y cremoso por dentro.'),
+      h('p',{class:'nfirma'},h('i',{},x('En Cambutal lo hacemos como en casa.')))))}
 function waLine(){const e=h('span',{class:'ico'});e.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.4l.7 1.5c.1.2 0 .5-.2.7l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.7-.2l1.5.7c.1.3 0 .6-.4.8-.6.4-1.4.5-2.1.2a7 7 0 0 1-3.5-3.5c-.3-.7-.2-1.5.2-2.1z"/></svg>';return e}
 function contactBox(){const B=S.biz||{},C=S.contact||{};let ph=((S.pay&&S.pay.yappy)||B.tel||'').replace(/\D/g,'');if(ph.length===8)ph='507'+ph;
   const addr=C.addr||'Calle principal, frente a La Tiendita Hermanos Valdés, Cambutal, Los Santos, Panamá';const hrs=String(C.hours||'').trim();
