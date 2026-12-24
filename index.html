@@ -777,7 +777,7 @@ function render(){
   {const c=count();if(lastCount>=0&&c>lastCount&&view==='shop')toast('✓ '+t('Añadido al carrito')+' · '+money(total()));lastCount=c;saveCart()}
   if(ADMINV.includes(view)&&!(canEdit&&art))view='shop';
   app.replaceChildren();
-  document.body.dataset.v=view;savedBar();
+  document.body.dataset.v=view;try{fabContact()}catch(e){}savedBar();
   if(view==='shop')shop();else if(view==='pay')pay();else if(view==='done')done();else if(view==='sales')sales();else if(view==='poster')poster();else if(view==='fb')fb();else if(view==='labels')labels();else if(view==='story')story();else if(view==='legal')legal();else if(view==='hist')histView();else if(view==='ops')ops();else if(view==='stock')stockView();else if(view==='admin')admin();else{view='shop';shop()}
   if(detail&&view==='shop'){const p=S.products.find(x=>x.id===detail);if(p)app.append(sheet(p))}
   if(view!==lastView){window.scrollTo(0,0);lastView=view}
@@ -1505,6 +1505,26 @@ render();
   if(view==='shop')render();
 })();
 </script>
+<script id="contacto-fijo">
+/* Botones fijos «Llamar» y «WhatsApp» en ordenador (solo en pantallas anchas, en el margen derecho). Para quitarlos: borrar este script y el estilo «contacto-fijo». */
+function fabContact(){const B=S.biz||{};let ph=((S.pay&&S.pay.yappy)||B.tel||'').replace(/\D/g,'');if(ph.length===8)ph='507'+ph;let f=document.getElementById('fabc');if(!ph){if(f)f.remove();return}
+if(!f){f=h('div',{id:'fabc'},h('a',{class:'fb call',href:'tel:+'+ph}),h('a',{class:'fb wa',target:'_blank',rel:'noopener'}));document.body.appendChild(f)}
+const [c,w]=f.children;c.replaceChildren(ico('phone'));w.replaceChildren(waLine());c.title=c.ariaLabel=t('Llamar');w.title=w.ariaLabel='WhatsApp';c.href='tel:+'+ph;w.href='https://wa.me/'+ph+'?text='+encodeURIComponent(t('Hola, tengo una consulta sobre la Panadería Bikini.'))}
+try{fabContact()}catch(e){}
+</script>
+<style id="contacto-fijo">
+#fabc{display:none}
+@media (min-width:1272px){
+ body[data-v=shop] #fabc{display:flex;flex-direction:column;gap:10px;position:fixed;z-index:40;bottom:110px;right:max(6px,calc((100% - 1160px)/2 - 52px))}
+ #fabc .fb{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #c9a45c;background:rgba(18,17,15,.92);color:#c9a45c;text-decoration:none;transition:background .15s,color .15s}
+ #fabc .fb.call{background:#c9a45c;color:#12110f}
+ #fabc .fb .ico{margin:0;display:flex}
+ #fabc .fb svg{width:20px;height:20px}
+ #fabc .fb.call svg *{stroke:currentColor!important}
+ #fabc .fb.wa:hover{background:#c9a45c;color:#12110f}
+}
+@media print{#fabc{display:none!important}}
+</style>
 </body>
 </html>
 
