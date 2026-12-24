@@ -231,6 +231,7 @@ body{background-color:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#12110f">
+<meta name="color-scheme" content="dark">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -571,6 +572,29 @@ h1.logoA.spin .esp{transform-origin:50% 100%;animation:lgesp 1.9s ease-in-out bo
 #app .hright .igb:not(.zz):not(.zz){width:40px;height:40px}#app .hright .igb svg{width:27px;height:27px}
 #app .hright .langs button:not(.zz):not(.zz){min-height:34px;min-width:34px}
 @media(max-width:520px){#app .lrow:not(.zz){flex-wrap:wrap;row-gap:12px}#app .lrow .hright:not(.zz){order:-1;width:100%;justify-content:flex-end}}
+</style>
+<style id="contacto-ordenado">
+/* Contáctanos: todo a la izquierda, botones iguales y líneas con sangría */
+#app .contact.c2:not(.zz){display:flex!important;flex-direction:column;align-items:stretch;gap:14px;text-align:left}
+#app .contact.c2 h3{margin:0}
+#app .contact.c2 .cintro:not(.zz){margin:0;text-align:left!important;letter-spacing:0!important;font-size:17px;line-height:1.5;color:#d6cbb8}
+#app .contact.c2 .cbtns2{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+#app .contact.c2 .cb2:not(.zz){display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:999px;text-decoration:none;font-family:'Inter',system-ui,sans-serif!important;font-size:16px;font-weight:600;letter-spacing:0;box-sizing:border-box}
+#app .contact.c2 .cb2 *{font-family:inherit!important}
+#app .contact.c2 .cb2 .ico{margin:0;display:inline-flex}#app .contact.c2 .cb2 .ico svg{width:20px;height:20px}
+#app .contact.c2 .cb2.call{background:#c9a45c;color:#12110f;border:1px solid #c9a45c}
+#app .contact.c2 .cb2.wa{background:transparent;color:#c9a45c;border:1px solid #c9a45c}
+#app .contact.c2 .cb2 svg :is(path,circle,rect,line,polyline,ellipse):not([stroke=none]){stroke:currentColor!important}
+#app .contact.c2 .cb2 svg [fill]:not([fill=none]){fill:currentColor!important}
+#app .contact.c2 .ctel:not(.zz){text-align:left!important;margin:0;font-size:20px;color:#f2e8d5}
+#app .contact.c2 .cl2{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.55;color:#d6cbb8}
+#app .contact.c2 .cl2>.ico{margin:3px 0 0;display:inline-flex}#app .contact.c2 .cl2>.ico svg{width:20px;height:20px}
+#app .contact.c2 .cl2>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#app .contact.c2 .cmap{color:#c9a45c;font-family:'Inter',system-ui,sans-serif!important;font-size:14px;font-weight:600;letter-spacing:.5px;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+/* Iconos sobre botones dorados: en oscuro para que se vean */
+#app .ib-btn svg :is(path,circle,rect,line,polyline,ellipse):not([stroke=none]):not([stroke="none"]){stroke:#12110f!important}
+#app .ib-btn svg [fill]:not([fill=none]){fill:#12110f!important}
+html{background:#12110f}
 </style>
 </head>
 <body>
@@ -1198,14 +1222,15 @@ function nosotrosBox(){const st=S.story||{};const txt=String(st[lang]||st.es||''
 function bikiniBox(){const P=['Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés.','Su nombre viene de la Sala Bikini, una famosa sala de fiestas de Barcelona donde se servía y que lo hizo popular.','Hoy es un clásico catalán: pan de molde, jamón y queso fundido, crujiente por fuera y cremoso por dentro. En Cambutal lo hacemos como en casa.'];
   return h('div',{class:'nosotros bikinicat'},h('img',{src:'img/n-bikini-catalan.jpg',alt:t('Bikini catalán: sándwich de jamón y queso tostado')}),
     h('div',{class:'ntx'},h('p',{class:'nkick'},t('Nuestra especialidad')),h('p',{class:'nlead'},t('La historia del'),' ',h('i',{},t('bikini catalán'))),...P.map(x=>h('p',{},t(x)))))}
+function waLine(){const e=h('span',{class:'ico'});e.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.4l.7 1.5c.1.2 0 .5-.2.7l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.7-.2l1.5.7c.1.3 0 .6-.4.8-.6.4-1.4.5-2.1.2a7 7 0 0 1-3.5-3.5c-.3-.7-.2-1.5.2-2.1z"/></svg>';return e}
 function contactBox(){const B=S.biz||{},C=S.contact||{};let ph=((S.pay&&S.pay.yappy)||B.tel||'').replace(/\D/g,'');if(ph.length===8)ph='507'+ph;
   const addr=C.addr||'Calle principal, frente a La Tiendita Hermanos Valdés, Cambutal, Los Santos, Panamá';const hrs=String(C.hours||'').trim();
   const map=(C.map&&/^https:\/\//.test(C.map))?C.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Panadería Bikini, '+addr);
-  return h('div',{class:'contact'},h('h3',{},t('Contáctanos')),h('p',{class:'mut'},t('¿Algún problema con tu compra o el pago? Llámanos o escríbenos.')),
-    ph?h('div',{class:'cbtns'},h('a',{class:'cbtn',href:'tel:+'+ph},ico('phone'),t('Llamar')),h('a',{class:'cbtn wa',href:'https://wa.me/'+ph+'?text='+encodeURIComponent(t('Hola, tengo una consulta sobre la Panadería Bikini.')),target:'_blank',rel:'noopener'},waIco(),'WhatsApp')):null,
+  return h('div',{class:'contact c2'},h('h3',{},t('Contáctanos')),h('p',{class:'cintro'},t('¿Algún problema con tu compra o el pago? Llámanos o escríbenos.')),
+    ph?h('div',{class:'cbtns2'},h('a',{class:'cb2 call',href:'tel:+'+ph},ico('phone'),h('span',{},t('Llamar'))),h('a',{class:'cb2 wa',href:'https://wa.me/'+ph+'?text='+encodeURIComponent(t('Hola, tengo una consulta sobre la Panadería Bikini.')),target:'_blank',rel:'noopener'},waLine(),h('span',{},'WhatsApp'))):null,
     ph?h('p',{class:'ctel'},'+'+ph.replace(/^507(\d{4})(\d{4})$/,'507 $1-$2')):null,
-    h('a',{class:'cline',href:map,target:'_blank',rel:'noopener'},'📍 ',h('span',{},addr),h('small',{},' · '+t('Cómo llegar'))),
-    hrs?h('p',{class:'cline'},'🕒 ',h('span',{},t('Horario')+': '+t(hrs))):null)}
+    h('div',{class:'cl2'},'📍',h('div',{},h('span',{},addr),h('a',{class:'cmap',href:map,target:'_blank',rel:'noopener'},t('Cómo llegar')+' →'))),
+    hrs?h('div',{class:'cl2'},'🕒',h('div',{},h('span',{},t('Horario')+': '+t(hrs)))):null)}
 Object.assign(T.en,{"Nuestros proveedores":"Our suppliers","Las marcas con las que hacemos tu pan y tu café.":"The brands we use to make your bread and coffee.","¿Eres proveedor? Muestra tu marca aquí":"Are you a supplier? Show your brand here","Hola, soy proveedor y me gustaría mostrar mi marca en la app de la Panadería Bikini.":"Hi, I'm a supplier and I'd like to show my brand in the Panadería Bikini app.","Hecho con":"Made with","Ver marca":"See brand","Café de altura tostado en Panamá, el que servimos cada mañana.":"Highland coffee roasted in Panama, the one we serve every morning.","Leche y yogures de vacas de la región de Azuero.":"Milk and yogurts from cows in the Azuero region.","La harina de trigo de nuestro pan y nuestra bollería.":"The wheat flour in our bread and pastries.","Huevos frescos de gallinas criadas en libertad.":"Fresh eggs from free-range hens.","La mantequilla de nuestros croissants, nuestro hojaldre y el Bikini.":"The butter in our croissants, puff pastry and the Bikini.","El azúcar de caña de nuestra bollería y nuestro chocolate caliente.":"The cane sugar in our pastries and hot chocolate."});
 Object.assign(T.fr,{"Nuestros proveedores":"Nos fournisseurs","Las marcas con las que hacemos tu pan y tu café.":"Les marques avec lesquelles nous préparons votre pain et votre café.","¿Eres proveedor? Muestra tu marca aquí":"Vous êtes fournisseur ? Montrez votre marque ici","Hola, soy proveedor y me gustaría mostrar mi marca en la app de la Panadería Bikini.":"Bonjour, je suis fournisseur et j'aimerais présenter ma marque dans l'appli de la Panadería Bikini.","Hecho con":"Fait avec","Ver marca":"Voir la marque","Ejemplo":"Exemple","Café de altura tostado en Panamá, el que servimos cada mañana.":"Café d'altitude torréfié au Panama, celui que nous servons chaque matin.","Leche y yogures de vacas de la región de Azuero.":"Lait et yaourts de vaches de la région d'Azuero.","La harina de trigo de nuestro pan y nuestra bollería.":"La farine de blé de notre pain et de nos viennoiseries.","Huevos frescos de gallinas criadas en libertad.":"Œufs frais de poules élevées en plein air.","La mantequilla de nuestros croissants, nuestro hojaldre y el Bikini.":"Le beurre de nos croissants, de notre pâte feuilletée et du Bikini.","El azúcar de caña de nuestra bollería y nuestro chocolate caliente.":"Le sucre de canne de nos viennoiseries et de notre chocolat chaud."});
 function supLogo(a){return h('div',{class:'suplogo'},a.logo&&/^(https:|img\/)/.test(a.logo)?h('img',{src:a.logo,alt:a.name}):[h('i',{},a.emoji||'⭐'),h('span',{},a.ini||String(a.name).slice(0,2))])}
