@@ -592,9 +592,21 @@ h1.logoA.spin .esp{transform-origin:50% 100%;animation:lgesp 1.9s ease-in-out bo
 #app .contact.c2 .cl2>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 #app .contact.c2 .cmap{color:#c9a45c;font-family:'Inter',system-ui,sans-serif!important;font-size:14px;font-weight:600;letter-spacing:.5px;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
 /* Iconos sobre botones dorados: en oscuro para que se vean */
-#app .ib-btn svg :is(path,circle,rect,line,polyline,ellipse):not([stroke=none]):not([stroke="none"]){stroke:#12110f!important}
-#app .ib-btn svg [fill]:not([fill=none]){fill:#12110f!important}
+#app 
+#app 
 html{background:#12110f}
+</style>
+<style id="ordenador">
+#app .bar.sb2:not(.zz) .scanwide{flex:1 1 auto;width:100%;white-space:nowrap}
+@media (min-width:700px){
+ #app .bar.sb2:not(.zz){left:50%!important;right:auto!important;width:min(1160px,calc(100% - 24px))!important;transform:translateX(-50%);box-sizing:border-box;padding-left:12px!important;padding-right:12px!important;border:1px solid #3a3229!important}
+ #app .bar.sb2:not(.zz) .scanwide{height:54px;font-size:18px}
+ #app .bar.sb2:not(.zz) .paybtn{min-width:200px}
+ #app .contact.c2:not(.zz) .cbtns2{max-width:520px}
+ #app .contact.c2:not(.zz) .cb2{height:56px;font-size:17px}
+}
+#app .instband+.nosotros:not(.zz){border-top:0!important;margin-top:24px!important}
+#app .nosotros:not(.zz){margin-left:auto!important;margin-right:auto!important}
 </style>
 </head>
 <body>
@@ -1268,7 +1280,7 @@ return h('section',{class:'instband'},h('div',{class:'ib-in'},h('div',{class:'ib
 ...ben.map((b,i)=>h('div',{class:'ib-b'},h('span',{class:'ib-ic',innerHTML:INST_IC[i]}),h('div',{},h('b',{},t(b[0])),h('span',{},t(b[1]))))),
 h('div',{class:'ib-cta'},isStandalone()?h('p',{class:'ib-ok'},'✓ '+t('Ya tienes la app instalada')):h('button',{class:'ib-btn',onclick:installApp},h('span',{class:'ib-icon',innerHTML:INST_WHEAT}),t('Instalar gratis')),
 h('div',{class:'ib-qr'},q,h('div',{},t('¿Estás en el ordenador?'),h('br'),t('Escanea y ábrela en tu móvil.'))))),
-h('div',{class:'ib-vis'},h('div',{class:'ib-ph'},h('img',{src:'img/n-app.jpg',alt:'',loading:'lazy'})))))}
+h('div',{class:'ib-vis'},h('div',{class:'ib-ph'},h('img',{src:'img/n-app2.jpg',alt:'',loading:'lazy'})))))}
 Object.assign(T.en,{"LA APP DE BIKINI": "THE BIKINI APP", "Tu panadería,": "Your bakery,", "siempre a mano.": "always at hand.", "Escanea y paga en la tienda": "Scan and pay in the shop", "Sin colas: la cámara se abre en un toque.": "No queues: the camera opens with one tap.", "Repite tu compra": "Repeat your order", "Tu última cesta, otra vez con un toque.": "Your last basket again, with one tap.", "Abre aunque no haya señal": "Opens even with no signal", "Guarda la carta en el móvil para la tienda.": "Keeps the menu on your phone for the shop.", "Instalar gratis": "Install for free", "¿Estás en el ordenador?": "On a computer?", "Escanea y ábrela en tu móvil.": "Scan it to open on your phone.", "Ya tienes la app instalada": "You already have the app installed"});Object.assign(T.fr,{"LA APP DE BIKINI": "L’APPLI BIKINI", "Tu panadería,": "Votre boulangerie,", "siempre a mano.": "toujours à portée de main.", "Escanea y paga en la tienda": "Scannez et payez en boutique", "Sin colas: la cámara se abre en un toque.": "Sans file : la caméra s’ouvre d’un geste.", "Repite tu compra": "Refaites votre achat", "Tu última cesta, otra vez con un toque.": "Votre dernier panier, d’un seul geste.", "Abre aunque no haya señal": "S’ouvre même sans réseau", "Guarda la carta en el móvil para la tienda.": "Garde la carte sur votre téléphone.", "Instalar gratis": "Installer gratuitement", "¿Estás en el ordenador?": "Sur ordinateur ?", "Escanea y ábrela en tu móvil.": "Scannez pour l’ouvrir sur votre téléphone.", "Ya tienes la app instalada": "L’appli est déjà installée"});
 
 /* Iconos de línea dorados en lugar de emojis (24 dic) */
