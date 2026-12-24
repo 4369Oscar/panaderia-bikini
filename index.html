@@ -645,6 +645,19 @@ h1.logoA .esp2{display:none}
 <style id="nombres-productos">
 #app .card .name:not(.zz){font-size:16px!important;line-height:1.35!important;letter-spacing:.2px!important;font-weight:400!important}
 </style>
+<style id="barra-categorias">
+@media (min-width:700px){
+ #navmini:not(.zz){gap:10px 12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ #navmini:not(.zz) button{font-size:15px;min-height:38px;padding:5px 16px}
+}
+@media (min-width:1000px){
+ #navmini:not(.zz) button{font-size:17px;min-height:42px;padding:6px 20px}
+ #navmini:not(.zz) button:hover{border-color:#c9a45c;color:#e6c88a}
+}
+@media (min-width:1200px){
+ #navmini:not(.zz) button{font-size:18px;min-height:46px;padding:6px 24px}
+}
+</style>
 </head>
 <body>
 <main id="app"></main>
