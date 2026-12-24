@@ -634,6 +634,14 @@ h1.logoA .esp2{display:none}
 #app .hero header p.tag:not(.zz),#app .hero header p.hsub:not(.zz){text-align:center!important}
 #app .hero header p.hsub:not(.zz){margin-left:auto!important;margin-right:auto!important}
 </style>
+<style id="logo-grande">
+@keyframes lgesp2{0%{transform:scaleX(-1) rotate(0)}25%{transform:scaleX(-1) rotate(-9deg)}55%{transform:scaleX(-1) rotate(6deg)}80%{transform:scaleX(-1) rotate(-2deg)}100%{transform:scaleX(-1) rotate(0)}}
+#app .hero h1.logoA.spin .esp2{transform-origin:50% 100%;animation:lgesp2 1.9s ease-in-out both;animation-delay:calc(0s - var(--off,0s))}
+#app .hero h1.logoA:not(.zz)>div{transform:scale(1.2);transform-origin:50% 50%;margin:16px 0!important}
+@media (max-width:379px){#app .hero h1.logoA:not(.zz)>div{transform:scale(1.1);margin:8px 0!important}}
+@media (max-width:339px){#app .hero h1.logoA:not(.zz)>div{transform:scale(1.04);margin:3px 0!important}}
+@media (prefers-reduced-motion:reduce){#app .hero h1.logoA.spin .esp2{animation:none}}
+</style>
 </head>
 <body>
 <main id="app"></main>
