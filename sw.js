@@ -1,7 +1,7 @@
 /* Service worker de la tienda: con conexión manda siempre la página publicada; sin conexión (o si tarda
    más de WAIT) abre la última copia guardada en el móvil. La lista de fotos y archivos a guardar sale de la
    propia página, así que no hay que tocar este archivo al cambiar productos o fotos. */
-const CACHE = 'bikini-tienda-2', WAIT = 4000;
+const CACHE = 'bikini-tienda-3', WAIT = 4000;
 const ROOT = new URL('./', self.location).href;
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const isPage = u => u.origin + u.pathname === ROOT || u.origin + u.pathname === ROOT + 'index.html';
@@ -81,9 +81,10 @@ async function saveAssets(text) {
 async function asset(e, u) {
   const old = await match(e.request.url);
   if (!old) return fetch(e.request);
-  /* Las fotos .jpg llevan un nombre único y no cambian; el resto se renueva para la próxima vez. */
-  if (u.origin === self.location.origin && !u.pathname.endsWith('.jpg'))
-    e.waitUntil(fetch(e.request.url).then(async r => { if (r.ok) await (await caches.open(CACHE)).put(e.request.url, r); }).catch(() => {}));
+  /* Se enseña la copia guardada y se pide la del servidor para la próxima vez, fotos .jpg incluidas: así una
+     foto cambiada con el mismo nombre también se renueva sola. */
+  if (u.origin === self.location.origin)
+    e.waitUntil(fetch(e.request.url, {cache: 'no-cache'}).then(async r => { if (r.ok) await (await caches.open(CACHE)).put(e.request.url, r); }).catch(() => {}));
   return old;
 }
 
