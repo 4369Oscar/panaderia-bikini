@@ -793,7 +793,7 @@ function pay(){
     h('p',{class:'mut',style:'font-size:12px'},t('Al pagar aceptas nuestras'),' ',h('a',{href:'#',onclick:e=>{e.preventDefault();legalTab='cv';view='legal';render()}},t('condiciones de venta')),'.'),
     h('div',{class:'fl'},h('button',{class:'sec',onclick:()=>{view='shop';render()}},t('Volver')),h('button',{onclick:()=>{if(wantInv&&(!inv.name.trim()||!inv.ruc.trim())){invErr=true;render();return}if(method==='yappy'){const nm=payer.name.trim().replace(/\s+/g,' '),em=payer.email.trim();payErr=nm.split(' ').length<2?'Escribe tu nombre y apellidos.':!okMail(em)?'Escribe un email válido.':'';if(payErr){render();const f=document.querySelector('.payer');if(f)f.scrollIntoView({block:'center'});return}payer={name:nm,email:em};lsSet('bk_payer',payer);editPayer=false}lsSet('bk_method',method);makeSale();record();notifySale(lastSale);afterSale(lastSale);view='done';render()}},t('Ya pagué'))));
 }
-const STORE_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+const STORE_URL='https://artisanalbakerycambutal.com/';
 const MN={yappy:'Yappy',bank:'Transferencia',card:'Tarjeta'};
 function waUrl(L){if(!L)return '';const B=S.biz||{};let ph=((S.pay&&S.pay.yappy)||B.tel||'').replace(/\D/g,'');if(!ph)return '';if(ph.length===8)ph='507'+ph;const dt=fmtDT(L.t);
   const t=['COMPROBANTE '+(L.no||''),'Panadería '+S.name,dt.date+' '+dt.time,'',...L.items.map(i=>i.q+' x '+i.n+': '+money(i.p*i.q)),'','TOTAL: '+money(L.total),...(L.saved>0?['Ahorro: '+money(L.saved)]:[]),...(L.tip>0?['Propina: '+money(L.tip),'TOTAL PAGADO: '+money(L.total+L.tip)]:[]),'Pago: '+MN[L.method],...(L.res?['Cliente residente en Cambutal (descuento '+RES_PCT()+'%)']:[]),...(L.payer?['Pagado por: '+L.payer.name,'Email: '+L.payer.email]:[])];
@@ -1018,7 +1018,7 @@ async function sales(){
   }catch(e){box.replaceChildren(h('p',{class:'mut'},'No se pudieron cargar las ventas.'))}
 }
 function poster(){
-  const url='https://claude.ai/artifact/VQUHceWPRWmRWqYqhZY5Yd';
+  const url=APP_URL;
   const wrap=h('div',{class:'panel',style:'text-align:center'},h('h1',{},'Panadería '+S.name),h('p',{},'Escanea, elige tu pan y paga desde el celular'));
   try{
     const q=qrcode(0,'M');q.addData(url);q.make();
