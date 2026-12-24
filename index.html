@@ -618,6 +618,7 @@ html{background:#12110f}
 #app .bk2 .bkic{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a3229;display:flex;align-items:center;justify-content:center}
 #app .bk2 .bkr b{display:block;font-weight:500;font-size:19px;color:#f2e8d5}
 #app .bk2 .bkr p{margin:3px 0 0;font-size:16px;line-height:1.6}
+@media(min-width:800px){#app .bk2 .bkph{order:2}}
 @media(max-width:799px){#app .bikinicat.bk2:not(.zz){grid-template-columns:1fr!important;gap:26px}#app .bk2 .bkph{height:auto;aspect-ratio:1199/1312;width:100%;max-width:460px;margin:0 auto}}
 </style>
 </head>
@@ -1249,7 +1250,7 @@ function bikiniBox(){/* Historia del bikini catalán: una foto por idioma (img/n
   const x=k=>((X[lang]||{})[k])||k;const L=(lang==='en'||lang==='fr')?lang:'es';
   const I={cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',fork:'<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1.5-3 4-3 7v3h3"/>'};
   const row=(k,ti,tx)=>{const ic=h('span',{class:'bkic'});ic.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';return h('div',{class:'bkr'},ic,h('div',{},h('b',{},x(ti)),h('p',{},x(tx))))};
-  return h('div',{class:'nosotros bikinicat bk2'},h('div',{class:'bkph'},h('img',{src:'img/n-bikini-'+L+'.jpg',alt:x('Especialidad de la casa: bikini catalán, sándwich de jamón y queso tostado con café'),loading:'lazy'})),
+  return h('div',{class:'nosotros bikinicat bk2'},h('div',{class:'bkph'},h('img',{src:'img/n-bikini-'+L+'.jpg',alt:x('Especialidad de la casa: bikini catalán, sándwich de jamón y queso tostado con café')})),
     h('div',{class:'ntx'},h('p',{class:'nkick'},x('Nuestra especialidad')),h('h3',{},x('La historia del'),h('br'),h('i',{},x('bikini catalán'))),
       row('cal','Origen','Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés.'),
       row('star','El nombre','Viene de la Sala Bikini, una famosa sala de fiestas de Barcelona donde se servía y que lo hizo popular.'),
