@@ -1,7 +1,7 @@
 /* Service worker de la tienda: con conexión manda siempre la página publicada; sin conexión (o si tarda
    más de WAIT) abre la última copia guardada en el móvil. La lista de fotos y archivos a guardar sale de la
    propia página, así que no hay que tocar este archivo al cambiar productos o fotos. */
-const CACHE = 'bikini-tienda-1', WAIT = 4000;
+const CACHE = 'bikini-tienda-2', WAIT = 4000;
 const ROOT = new URL('./', self.location).href;
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const isPage = u => u.origin + u.pathname === ROOT || u.origin + u.pathname === ROOT + 'index.html';
