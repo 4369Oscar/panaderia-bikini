@@ -729,7 +729,7 @@ function lsGet(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==nu
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let useFree=false,payErr='',editPayer=false;
 let payer=Object.assign({name:'',email:''},lsGet('bk_payer',{}));if(!payer.email){try{const a=JSON.parse(localStorage.getItem('bk_acct')||'null');if(a&&a.email)payer.email=a.email}catch(e){}}
-const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2}$/.test(e);
+const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const stamps=()=>Number(lsGet('bk_stamps',0))||0;
 function freeAmt(){if(!useFree||stamps()<10)return 0;const c=items().filter(i=>COFFEE.includes(i.p.id));return c.length?Math.min(...c.map(i=>pr(i.p))):0}
 const RES_PCT=()=>Number(S.resPct)||5;
@@ -1258,7 +1258,7 @@ function regSheet(fromPay){
   const er=h('p',{class:'alg',style:'min-height:1em;margin:0'});
   const go=async()=>{
     const e=em.value.trim().toLowerCase(),p=pw.value;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2}$/.test(e)){er.textContent=t('Escribe un email válido.');return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){er.textContent=t('Escribe un email válido.');return}
     if(!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,32}$/.test(p)){er.textContent=t('La contraseña debe tener al menos 6 caracteres, con letras y números (sin símbolos).');return}
     if(!pv.checked){er.textContent=t('Acepta la política de privacidad para continuar.');return}
     if(busy)return;busy=true;er.textContent='';
