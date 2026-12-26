@@ -1,15 +1,15 @@
 /* Service worker de la tienda: con conexión manda siempre la página publicada; sin conexión (o si tarda
    más de WAIT) abre la última copia guardada en el móvil. La lista de fotos y archivos a guardar sale de la
    propia página, así que no hay que tocar este archivo al cambiar productos o fotos. */
-const CACHE = 'bikini-tienda-3', WAIT = 4000;
+const CACHE = 'bikini-tienda-4', WAIT = 4000;
 const ROOT = new URL('./', self.location).href;
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const isPage = u => u.origin + u.pathname === ROOT || u.origin + u.pathname === ROOT + 'index.html';
 const match = async k => (await caches.open(CACHE)).match(k, {ignoreVary: true});
 
 self.addEventListener('install', e => {
-  self.skipWaiting();
-  e.waitUntil(freshPage().then(r => r.saved).then(saveAssets).catch(() => {}));
+  // Activate only after a real page and required scripts have been cached.
+  e.waitUntil((async () => { const r = await freshPage(); if (!r.saved) throw new Error('Página no disponible'); await saveAssets(r.saved); const c=await caches.open(CACHE); for (const k of ['js/qrcode.js','js/jspdf.umd.min.js','js/jsqr.js','manifest.webmanifest']) { const u=new URL(k,ROOT).href, res=await fetch(u,{cache:'no-cache'}); if(!res.ok) throw new Error('Recurso requerido: '+k); await c.put(u,res); } await self.skipWaiting(); })());
 });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('bikini-tienda-') && k !== CACHE) await caches.delete(k);
@@ -80,6 +80,15 @@ async function saveAssets(text) {
 
 async function asset(e, u) {
   const old = await match(e.request.url);
+  const critical = u.origin === self.location.origin && (u.pathname.endsWith('.js') || u.pathname.endsWith('manifest.webmanifest'));
+  if (critical) {
+    /* Con conexión manda el servidor; si falla o tarda más de WAIT, se usa la copia guardada. */
+    const net = fetch(e.request.url, {cache: 'no-cache'}).then(async r => { if (r.ok) await (await caches.open(CACHE)).put(e.request.url, r.clone()); return r; });
+    if (!old) return net;
+    e.waitUntil(net.catch(() => {}));
+    const r = await Promise.race([net.catch(() => null), new Promise(f => setTimeout(f, WAIT, null))]);
+    return r && r.ok ? r : old;
+  }
   if (!old) return fetch(e.request);
   /* Se enseña la copia guardada y se pide la del servidor para la próxima vez, fotos .jpg incluidas: así una
      foto cambiada con el mismo nombre también se renueva sola. */
