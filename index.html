@@ -286,6 +286,10 @@ body:is([data-v=done],[data-v=labels],[data-v=sales],[data-v=ops],[data-v=stock]
 @media(max-width:350px){.langs button{min-width:32px}}
 @media(min-width:900px){body[data-v=shop] .top{height:104px}.top .logo{width:240px}.igb{width:56px;height:56px}.igb svg{width:40px;height:40px}}
 .contacto .logo{width:280px;max-width:100%}.igfollow svg{width:36px;height:36px}
+/* Idiomas debajo de Instagram */
+.redes{display:flex;flex-direction:column;align-items:center;flex:none}.redes .igb{margin:0;width:48px;height:44px}.redes .langs button{min-width:36px;min-height:40px}
+@media(max-width:899px){.top{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:4px}}
+@media(min-width:900px){.redes .igb{width:52px;height:46px}.redes .langs button{min-width:40px}.hright{gap:20px}}
 /* Andrés: la foto entera, con el pan */
 .dos img.ent{height:auto;aspect-ratio:1014/1152}
 @media(min-width:900px){.dos{max-width:1200px;margin:0 auto}.dos .tx{padding:48px}.dos img.ent{height:auto;min-height:0;max-height:none}}
@@ -537,7 +541,7 @@ function logoEl(auto){const el=h('span',{class:'logo',innerHTML:LOGO});const go=
   if(auto&&giraT0===null)giraT0=performance.now();if(auto&&performance.now()-giraT0<4000)go(el);return el}
 function head(){const n=count();const out=[];
   if(canEdit&&art&&view==='shop')out.push(h('div',{class:'admbar'},h('span',{},'Modo propietario'),h('button',{type:'button',class:'admbtn',onclick:()=>{draft=JSON.parse(JSON.stringify(S));msg='';view='admin';render()}},'Administrar')));
-  out.push(h('header',{class:'top'},logoEl(true),h('div',{class:'hright'},langBar(),igBtn(),
+  out.push(h('header',{class:'top'},logoEl(true),h('div',{class:'hright'},h('div',{class:'redes'},igBtn(),langBar()),
     h('button',{class:'sec hbtn',onclick:goCart},i3('bag'),t('Cesta')+(n?' · '+n:'')),h('button',{class:'hbtn',onclick:quickScan},i3('scan'),t('Escanear')))));
   return out}
 function goCart(){view='pay';render()}
