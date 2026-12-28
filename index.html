@@ -255,8 +255,8 @@ body:is([data-v=admin],[data-v=labels]) main{max-width:1240px}
 @media(min-width:760px){.product-sheet{height:auto;max-height:92dvh;max-width:860px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto}.product-sheet .bk{grid-column:1/-1;padding-top:0;border-radius:8px 8px 0 0}.product-sheet>.media{grid-row:2/4;max-height:none;align-self:start}.product-sheet .buy{grid-column:2}
  .pasos li{flex-direction:row;justify-content:center;gap:16px;text-align:left}.pasos svg{width:40px;height:40px}.pasos b{font-size:24px}.pasos span span{font-size:17px}}
 @media(min-width:900px){:root{--gut:max(32px,calc((100% - 1200px)/2))}
- body[data-v=shop]{--top:88px}
- body[data-v=shop] .top{position:sticky;top:0;z-index:25;height:88px;padding-block:0}.top .logo{width:170px}.hright{gap:14px}.hbtn{display:inline-flex;min-height:52px;padding:0 22px}
+ body[data-v=shop]{--top:104px}
+ body[data-v=shop] .top{position:sticky;top:0;z-index:25;height:104px;padding-block:0}.top .logo{width:170px}.hright{gap:14px}.hbtn{display:inline-flex;min-height:52px;padding:0 22px}
  .dock{display:none}body[data-v=shop] .masinfo{padding-bottom:28px}
  .toast{bottom:32px}
  .busca{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:28px 20px}.sbox{flex:1 1 300px}.busca .f{padding:0 16px}.algbox,.busca>.nota{flex:1 1 100%}
@@ -275,6 +275,22 @@ body:is([data-v=done],[data-v=labels],[data-v=sales],[data-v=ops],[data-v=stock]
 @media(max-width:599px){.admhead .fl{width:100%}.admhead button{flex:1;padding:0 8px;font-size:16px}.apr .bts{gap:8px;justify-content:space-between}.apr .bts button{padding:0 12px}}
 @media(min-width:700px) and (max-width:899px){.dos{display:grid;grid-template-columns:1fr 1fr}.dos img{height:100%;min-height:400px}.dos .tx{justify-content:center;padding:40px 32px}.dos.inv img{order:2}}
 @media(min-width:900px){.apr .cp{flex-wrap:nowrap}.apr .cp select{flex:0 0 116px}.apr .chk{white-space:nowrap}}
+/* Logotipo más grande, con las letras girando, e Instagram más grande */
+.logo{cursor:pointer;-webkit-tap-highlight-color:transparent}.logo svg{overflow:visible}
+.logo g{transform-box:fill-box;transform-origin:50% 50%}
+.logo.gira g{animation:lgira 1.7s linear both;animation-delay:calc(.35s + var(--i)*.13s - var(--off,0s))}
+@keyframes lgira{0%{transform:scaleX(1.000)}5%{transform:scaleX(1.000)}10%{transform:scaleX(1.000)}15%{transform:scaleX(0.996)}20%{transform:scaleX(0.980)}25%{transform:scaleX(0.924)}30%{transform:scaleX(0.778)}35%{transform:scaleX(0.473)}40%{transform:scaleX(-0.038)}45%{transform:scaleX(-0.659)}50%{transform:scaleX(-1.000)}55%{transform:scaleX(-0.659)}60%{transform:scaleX(-0.038)}65%{transform:scaleX(0.473)}70%{transform:scaleX(0.778)}75%{transform:scaleX(0.924)}80%{transform:scaleX(0.980)}85%{transform:scaleX(0.996)}90%{transform:scaleX(1.000)}95%{transform:scaleX(1.000)}100%{transform:scaleX(1.000)}}
+@media(prefers-reduced-motion:reduce){.logo.gira g{animation:none}}
+@media(max-width:899px){.top .logo{width:auto;flex:1 1 0;max-width:190px}.hright{flex:none}.langs button{min-width:35px}.igb{width:50px;height:50px;margin-right:-8px}.igb svg{width:36px;height:36px}}
+@media(min-width:600px) and (max-width:899px){.top .logo{max-width:220px}}
+@media(max-width:350px){.langs button{min-width:32px}}
+@media(min-width:900px){body[data-v=shop] .top{height:104px}.top .logo{width:240px}.igb{width:56px;height:56px}.igb svg{width:40px;height:40px}}
+.contacto .logo{width:280px;max-width:100%}.igfollow svg{width:36px;height:36px}
+/* Andrés: la foto entera, con el pan */
+.dos img.ent{height:auto;aspect-ratio:1014/1152}
+@media(min-width:900px){.dos{max-width:1200px;margin:0 auto}.dos .tx{padding:48px}.dos img.ent{height:auto;min-height:0;max-height:none}}
+@media(min-width:700px) and (max-width:899px){.dos img.ent{height:auto;min-height:0;align-self:center}}
+.storyimg.ent{aspect-ratio:1014/1152;object-position:50% 50%;max-width:560px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -314,7 +330,7 @@ function saveCart(){try{localStorage.setItem('bk_cart',JSON.stringify(view==='do
 try{const c=JSON.parse(localStorage.getItem('bk_cart')||'{}');if(c&&typeof c==='object'&&!Array.isArray(c))cart=c}catch(e){}
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if((a.startsWith('aria-')||a.startsWith('data-'))&&v!=null)e.setAttribute(a,String(v));else if(v!==false&&v!=null)e[a]=v}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c instanceof Node?c:String(c))});return e};
 /* Logotipo del rótulo pintado: solo la palabra, en azul pizarra con los puntos rojos */
-const LOGO="<svg role=\"img\" aria-label=\"bikini\" viewBox=\"26 0 1434 400\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 14C52 100 44 200 44 285C44 330 82 359 133 359C195 359 244 312 244 250C244 198 200 163 143 163C96 163 56 192 47 236M405 154L401 357M570 14L567 358M740 180C680 183 610 222 578 280M572 300C578 262 612 240 650 240C735 242 722 384 818 384M952 152L953 358M1099 358V228C1100 178 1140 152 1195 152C1260 152 1294 186 1295 238V358M1436 154L1444 357\" stroke=\"#6f849b\" stroke-width=\"27\"/><circle cx=\"407\" cy=\"112\" r=\"16.500\" fill=\"#c5382c\"/><circle cx=\"952\" cy=\"109\" r=\"16.500\" fill=\"#c5382c\"/><circle cx=\"1435\" cy=\"113\" r=\"16.500\" fill=\"#c5382c\"/></svg>";
+const LOGO="<svg role=\"img\" aria-label=\"bikini\" viewBox=\"26 0 1434 400\" fill=\"none\" stroke=\"#6f849b\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g style=\"--i:0\"><path d=\"M58 14C52 100 44 200 44 285C44 330 82 359 133 359C195 359 244 312 244 250C244 198 200 163 143 163C96 163 56 192 47 236\"/></g><g style=\"--i:1\"><path d=\"M405 154L401 357\"/><circle cx=\"407\" cy=\"112\" r=\"16.5\" fill=\"#c5382c\" stroke=\"none\"/></g><g style=\"--i:2\"><path d=\"M570 14L567 358M740 180C680 183 610 222 578 280M572 300C578 262 612 240 650 240C735 242 722 384 818 384\"/></g><g style=\"--i:3\"><path d=\"M952 152L953 358\"/><circle cx=\"952\" cy=\"109\" r=\"16.5\" fill=\"#c5382c\" stroke=\"none\"/></g><g style=\"--i:4\"><path d=\"M1099 358V228C1100 178 1140 152 1195 152C1260 152 1294 186 1295 238V358\"/></g><g style=\"--i:5\"><path d=\"M1436 154L1444 357\"/><circle cx=\"1435\" cy=\"113\" r=\"16.5\" fill=\"#c5382c\" stroke=\"none\"/></g></svg>";
 const I3={"ig": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.6\"/><path d=\"M16.6 7.4h.01\"/>", "cam": "<path d=\"M4 8h3l1.500-2h7L17 8h3v11H4Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.500\"/>", "movil": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><path d=\"M11 18h2\"/>", "rep": "<path d=\"M5 12a7 7 0 0 1 12-5l2 2M19 5v4h-4M19 12a7 7 0 0 1-12 5l-2-2M5 19v-4h4\"/>", "red": "<path d=\"M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M12 18h.01M5 4l14 16\"/>", "scan": "<path d=\"M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M13.500 8v8M16 8v8\"/>", "bag": "<path d=\"M5 8h14l1 12H4ZM9 8V6a3 3 0 0 1 6 0v2\"/>", "list": "<path d=\"M5 6h14M5 12h14M5 18h9\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.500-4.500\"/>", "back": "<path d=\"M15 5l-7 7 7 7\"/>", "phone": "<path d=\"M6 4h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2Z\"/>", "chat": "<path d=\"M4 20l1.500-4A8 8 0 1 1 8.500 19Z\"/>", "pin": "<path d=\"M12 21c4-5 7-8 7-11a7 7 0 0 0-14 0c0 3 3 6 7 11Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.500\"/>", "ok": "<path d=\"M5 12l5 5 9-10\"/>", "home": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4Z\"/>"};
 function i3(n){return h('span',{class:'i3',innerHTML:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I3[n]+'</svg>'})}
 /* Iconos del pie (línea a dos tintas, estilo mural) */
@@ -495,10 +511,14 @@ function sheet(p){
     h('div',{class:'buy'},h('div',{class:'qty'},dec,n,inc),add)))
 }
 const igIco=()=>h('span',{class:'igico',innerHTML:'<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><defs><radialGradient id="igg3" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#igg3)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg>'});function igBtn(){if(!S.ig||!/^https:\/\//.test(S.ig))return null;return h('a',{class:'igb',href:S.ig,target:'_blank',rel:'noopener','aria-label':'Instagram'},i3('ig'))}
-function logoEl(){return h('span',{class:'logo',innerHTML:LOGO})}
+/* Las letras giran al entrar en la tienda y al tocar el logotipo; el desfase evita que un repintado reinicie el giro */
+let giraT0=null;
+function logoEl(auto){const el=h('span',{class:'logo',innerHTML:LOGO});const go=x=>{x.style.setProperty('--off',((performance.now()-giraT0)/1000)+'s');x.classList.add('gira')};
+  el.addEventListener('click',()=>{giraT0=performance.now();document.querySelectorAll('.logo').forEach(x=>{x.classList.remove('gira');void x.offsetWidth;go(x)})});
+  if(auto&&giraT0===null)giraT0=performance.now();if(auto&&performance.now()-giraT0<4000)go(el);return el}
 function head(){const n=count();const out=[];
   if(canEdit&&art&&view==='shop')out.push(h('div',{class:'admbar'},h('span',{},'Modo propietario'),h('button',{type:'button',class:'admbtn',onclick:()=>{draft=JSON.parse(JSON.stringify(S));msg='';view='admin';render()}},'Administrar')));
-  out.push(h('header',{class:'top'},logoEl(),h('div',{class:'hright'},langBar(),igBtn(),
+  out.push(h('header',{class:'top'},logoEl(true),h('div',{class:'hright'},langBar(),igBtn(),
     h('button',{class:'sec hbtn',onclick:goCart},i3('bag'),t('Cesta')+(n?' · '+n:'')),h('button',{class:'hbtn',onclick:quickScan},i3('scan'),t('Escanear')))));
   return out}
 function goCart(){view='pay';render()}
@@ -960,7 +980,7 @@ async function installSteps(){
   document.body.append(ov);
 }
 function nosotrosBox(){const st=S.story||{},ps=String(st[lang]||st.es||'').split(/\n\s*\n/).filter(Boolean);
-  return h('section',{class:'dos',id:'c-Nosotros'},h('img',{src:'img/andres-30.jpg',alt:t('Andrés Hidalgo sostiene un pan de masa madre recién hecho'),loading:'lazy'}),
+  return h('section',{class:'dos',id:'c-Nosotros'},h('img',{class:'ent',src:'img/andres-31.jpg',alt:t('Andrés Hidalgo sostiene un pan de masa madre recién hecho'),loading:'lazy'}),
     h('div',{class:'tx'},h('h2',{},t('Una panadería de pueblo,')+' '+t('entre el mar y la montaña.')),...ps.slice(1,3).map(p=>h('p',{},p)),h('p',{class:'firma'},'Andrés Hidalgo, '+t('gerente'))))}
 function bikiniBox(){return h('section',{class:'dos inv'},h('img',{src:'img/bikini-30.jpg',alt:t('Bikini: sándwich tostado de jamón y queso fundido, con un café'),loading:'lazy'}),
     h('div',{class:'tx'},h('h2',{},t('La historia del bikini catalán')),h('p',{},t('Nace en Barcelona en los años 50, inspirado en el croque-monsieur francés. El nombre viene de la Sala Bikini, la sala de fiestas donde se servía.')),h('p',{},t('Pan de molde, jamón y queso fundido: crujiente por fuera y cremoso por dentro. En Cambutal lo hacemos como en casa.'))))}
@@ -1205,7 +1225,7 @@ function legal(){
 }
 function story(){
   const st=S.story||{};const txt=String(st[lang]||st.es||'');
-  app.append(h('header',{},h('h1',{},t('Nuestra historia'))),h('img',{class:'storyimg',src:'img/andres-30.jpg',alt:t('Andrés Hidalgo sostiene un pan de masa madre recién hecho')}),h('div',{class:'story'},...txt.split(/\n\s*\n/).filter(x=>x.trim()).map(par=>h('p',{},par.trim()))));
+  app.append(h('header',{},h('h1',{},t('Nuestra historia'))),h('img',{class:'storyimg ent',src:'img/andres-31.jpg',alt:t('Andrés Hidalgo sostiene un pan de masa madre recién hecho')}),h('div',{class:'story'},...txt.split(/\n\s*\n/).filter(x=>x.trim()).map(par=>h('p',{},par.trim()))));
   const nw=(S.news||[]).filter(x=>x&&String(x).trim());
   if(nw.length)app.append(h('h2',{},t('Novedades')),h('div',{class:'panel'},...nw.map(x=>h('p',{},'• '+String(x).trim()))));
   const ig=igFollow();if(ig)app.append(ig);
